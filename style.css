@@ -11,7 +11,7 @@ body {
 }
 @font-face {
     font-family: normal;
-    src: url("assets/fonts/HuiFontP29.lzh");
+    src: url("assets/fonts/HuiFontP29.ttf");
 }
 
 #caution {
