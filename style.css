@@ -1,12 +1,17 @@
 body {
-    color: white;
+    color: black;
     font-family: sans-serif;
     text-align: center;
     overflow: hidden;
-    background: black;
+    background: white;
     margin: 0;
     padding: 0;
     touch-action: none;
+    font-family: "normal";
+}
+@font-face {
+    font-family: normal;
+    src: url("assets/fonts/HuiFontP29.lzh");
 }
 
 #caution {
