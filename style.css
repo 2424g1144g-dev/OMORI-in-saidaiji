@@ -57,3 +57,13 @@ body {
     opacity: 0;
     z-index: 30;
 }
+#titleMitsuhiro {
+    position: absolute;
+    left: 50vw;
+    bottom: 0;
+    width: 800px;
+    height: auto;
+    transform: translateX(-50%);
+    opacity: 1;
+    z-index: 10;
+}
