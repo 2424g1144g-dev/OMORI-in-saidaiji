@@ -34,6 +34,7 @@ body {
     transform: translate(-50%,-50%);
     opacity: 0;
     transition: opacity 1s linear;
+    pointer-events: none;
 }
 #logoTitle {
     position: absolute;
@@ -56,6 +57,7 @@ body {
     transform: translate(-50%,-50%);
     opacity: 0;
     z-index: 30;
+    pointer-events: none;
 }
 #titleMitsuhiro {
     position: absolute;
@@ -66,4 +68,5 @@ body {
     transform: translateX(-50%);
     opacity: 0;
     z-index: 50;
+    pointer-events: none;
 }
