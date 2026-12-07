@@ -12,7 +12,9 @@ body {
 #caution {
     position: absolute;
     left: 50vw;
-    height: 50vh;
+    top: 50vh;
+    width: max-content;
+    height: max-content;
     transform: translate(-50%,-50%);
     font-size: 24px;
 }
