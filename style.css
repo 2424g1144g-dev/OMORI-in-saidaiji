@@ -81,6 +81,7 @@ body {
     width: max-content;
     white-space: nowrap;
     z-index: 100;
+    opacity: 1;
 }
 .guide-item {
     display: flex;
