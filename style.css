@@ -127,7 +127,7 @@ body {
 .choice-item.is-selected .pointer-icon {
     opacity: 1;
 }
-.choice-button {
+.choice-content {
     flex: 1;              /* アイコン以外の残りの横幅いっぱいに広がる */
     width: max-content;
     height: 40px;
