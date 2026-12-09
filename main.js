@@ -36,7 +36,10 @@ function updateSelection(index) {
 function titleExecute(index) {
     if (index === 0) {
         const fade = document.getElementById("fade");
+        const title = document.getElementById("title");
         fade.classList.add("show");
+        setTimeout(() => { title.style.display = none;},1000);
+        setTimeout(() => { fade.classList.remove("show");}, 2000)
     } else if (index === 1) {
         alert("つづけるを選択");
     } else if (index === 2) {
