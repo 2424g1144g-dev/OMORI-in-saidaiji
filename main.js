@@ -21,9 +21,9 @@ const items = document.querySelectorAll('.choice-item'); //選択肢を取得
 let titleCurrentIndex = 0; //今選ばれている番号一番左は０
 
 function updateSelection(index) {
-    currentIndex = index; // 現在の番号を更新
+    titleCurrentIndex = index; // 現在の番号を更新
     items.forEach((item, i) => {
-        if (i === currentIndex) {
+        if (i === titleCurrentIndex) {
             item.classList.add('is-selected');
         } else {
             item.classList.remove('is-selected');
@@ -35,11 +35,11 @@ let flag = "title";
 document.addEventListener('keydown', (event) => {
     if (event.key === 'ArrowRight' && flag == "title") {
       // 右キー：次の番号へ（2番目の次は0番目に戻る）
-      const nextIndex = (currentIndex + 1) % items.length;
+      const nextIndex = (titleCurrentIndex + 1) % items.length;
       updateSelection(nextIndex);
     } else if (event.key === 'ArrowLeft' && flag == "title") {
       // 左キー：前の番号へ（0番目の前は2番目に戻る）
-      const prevIndex = (currentIndex - 1 + items.length) % items.length;
+      const prevIndex = (titleCurrentIndex - 1 + items.length) % items.length;
       updateSelection(prevIndex);
     }
   });
