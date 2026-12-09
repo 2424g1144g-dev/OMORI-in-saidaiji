@@ -132,7 +132,7 @@ body {
     margin-right: 8px;    /* ボタンとの間の余白 */
     opacity: 0;
     z-index: 350;
-    animation: pointer-move 0.5s ease-out alternate-reverse;
+    animation: pointer-move 0.5s ease-out alternate-reverse infinite;
   }
 .choice-item.is-selected .pointer-icon {
     opacity: 1;
