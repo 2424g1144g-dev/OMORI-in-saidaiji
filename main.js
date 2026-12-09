@@ -42,4 +42,5 @@ document.addEventListener('keydown', (event) => {
       const prevIndex = (titleCurrentIndex - 1 + items.length) % items.length;
       updateSelection(prevIndex);
     }
-  });
+});
+updateSelection(0);
