@@ -35,7 +35,8 @@ function updateSelection(index) {
 }
 function titleExecute(index) {
     if (index === 0) {
-        alert("はじめるを選択");
+        const fade = document.getElementById("fade");
+        fade.classList.add("show");
     } else if (index === 1) {
         alert("つづけるを選択");
     } else if (index === 2) {
