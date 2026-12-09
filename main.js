@@ -16,6 +16,7 @@ function title() {
     setTimeout(() => { mitsuhiro.style.opacity = 1; },9000);
     setTimeout(() => { titleGuide.style.opacity = 1; },9000);
     setTimeout(() => { titleChoice.style.opacity = 1; },9000);
+    setTimeout(() => { flag = "title"; },9000);
 }
 title();
 
@@ -42,7 +43,7 @@ function titleExecute(index) {
     }
 }
 
-let flag = "title";
+let flag = "start";
 document.addEventListener('keydown', (event) => {
     if (event.key === 'ArrowRight' && flag == "title") {
         // 右キー：次の番号へ（2番目の次は0番目に戻る）
