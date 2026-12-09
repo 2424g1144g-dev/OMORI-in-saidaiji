@@ -54,7 +54,7 @@ document.addEventListener('keydown', (event) => {
         updateSelection(prevIndex);
     }
 });
-document.addEventsListener('keydown', (event) => {
+document.addEventListener('keydown', (event) => {
     if (event.key === 'Enter' && flag == "title") {
         titleExecute(titleCurrentIndex)
     }
