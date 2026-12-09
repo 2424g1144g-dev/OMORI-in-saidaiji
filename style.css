@@ -123,12 +123,16 @@ body {
     display: flex;
     align-items: center; /* アイコンとボタンの縦位置を真ん中に揃える */
 }
+@keyframes pointer-move {
+    from { transform: translateX(0); }
+    to { transform: translateX(30px); }
+}
 .pointer-icon {
     width: 48px;          /* アイコン用の幅を常に確保（ガタつき防止） */
     margin-right: 8px;    /* ボタンとの間の余白 */
     opacity: 0;
-    transition: opacity 0.2s, transform 0.2s;
     z-index: 300;
+    animation: pointer-move 0.5s ease-out alternate-reverse;
   }
 .choice-item.is-selected .pointer-icon {
     opacity: 1;
@@ -136,6 +140,8 @@ body {
 .choice-content {
     flex: 1;              /* アイコン以外の残りの横幅いっぱいに広がる */
     width: max-content;
+    padding-right: 20px;
+    padding-left: 20px;
     height: 30px;
     border: 2px solid white;
     text-align: center;
