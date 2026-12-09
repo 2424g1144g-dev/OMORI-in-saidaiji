@@ -38,7 +38,7 @@ function titleExecute(index) {
         const fade = document.getElementById("fade");
         const title = document.getElementById("title");
         fade.classList.add("show");
-        setTimeout(() => { title.style.display = none;},1000);
+        setTimeout(() => { title.style.display = "none";},1000);
         setTimeout(() => { fade.classList.remove("show");}, 2000)
     } else if (index === 1) {
         alert("つづけるを選択");
