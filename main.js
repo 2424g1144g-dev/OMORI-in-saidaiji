@@ -32,17 +32,32 @@ function updateSelection(index) {
         }
     });
 }
+function titleExecute(index) {
+    if (index === 0) {
+        alert("はじめるを選択");
+    } else if (index === 1) {
+        alert("つづけるを選択");
+    } else if (index === 2) {
+        alert("オプションを選択");
+    }
+}
 
 let flag = "title";
 document.addEventListener('keydown', (event) => {
     if (event.key === 'ArrowRight' && flag == "title") {
-      // 右キー：次の番号へ（2番目の次は0番目に戻る）
-      const nextIndex = (titleCurrentIndex + 1) % items.length;
-      updateSelection(nextIndex);
+        // 右キー：次の番号へ（2番目の次は0番目に戻る）
+        const nextIndex = (titleCurrentIndex + 1) % items.length;
+        updateSelection(nextIndex);
     } else if (event.key === 'ArrowLeft' && flag == "title") {
-      // 左キー：前の番号へ（0番目の前は2番目に戻る）
-      const prevIndex = (titleCurrentIndex - 1 + items.length) % items.length;
-      updateSelection(prevIndex);
+        // 左キー：前の番号へ（0番目の前は2番目に戻る）
+        const prevIndex = (titleCurrentIndex - 1 + items.length) % items.length;
+        updateSelection(prevIndex);
     }
 });
+document.addEventsLister('keydown', (event) => {
+    if (event.key === 'Enter' && flag == "title") {
+        titleExecute(titleCurrentIndex)
+    }
+})
+
 updateSelection(0); //初期表示
