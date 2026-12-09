@@ -37,7 +37,7 @@ document.addEventListener('keydown', (event) => {
       // 右キー：次の番号へ（2番目の次は0番目に戻る）
       const nextIndex = (currentIndex + 1) % items.length;
       updateSelection(nextIndex);
-    } else if (event.key === 'ArrowLeft' && == "title") {
+    } else if (event.key === 'ArrowLeft' && flag == "title") {
       // 左キー：前の番号へ（0番目の前は2番目に戻る）
       const prevIndex = (currentIndex - 1 + items.length) % items.length;
       updateSelection(prevIndex);
