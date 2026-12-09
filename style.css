@@ -117,6 +117,7 @@ body {
     display: grid;
     grid-template-columns: repeat(3, 1fr); /* 同じ幅で3列に分割 */
     gap: 16px;                             /* 選択肢同士の隙間 */
+    z-index: 300;
 }
 .choice-item {
     display: flex;
