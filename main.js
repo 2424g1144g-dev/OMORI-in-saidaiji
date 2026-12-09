@@ -4,8 +4,8 @@ function title() {
     const logoTitle = document.getElementById("logoTitle");
     const titlelogo = document.getElementById("titlelogo");
     const mitsuhiro = document.getElementById("titleMitsuhiro");
-    const titleGuide = document.querySelector("titleKey-guide-container");
-    const titleChoice = document.querySelector("title-choice-container");
+    const titleGuide = document.querySelector(".titleKey-guide-container");
+    const titleChoice = document.querySelector(".title-choice-container");
     setTimeout(() => { caution.style.opacity = 1; },500);
     setTimeout(() => { caution.style.opacity = 0; },3500);
     setTimeout(() => { logo.style.opacity = 1; },4500);
