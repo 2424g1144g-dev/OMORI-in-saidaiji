@@ -5,6 +5,7 @@ function title() {
     const titlelogo = document.getElementById("titlelogo");
     const mitsuhiro = document.getElementById("titleMitsuhiro");
     const titleGuide = document.querySelector("titleKey-guide-container");
+    const titleChoice = document.querySelector("title-choice-container");
     setTimeout(() => { caution.style.opacity = 1; },500);
     setTimeout(() => { caution.style.opacity = 0; },3500);
     setTimeout(() => { logo.style.opacity = 1; },4500);
@@ -12,8 +13,9 @@ function title() {
     setTimeout(() => { logo.style.opacity = 0; },7500);
     setTimeout(() => { logoTitle.style.opacity = 0; },7500);
     setTimeout(() => { titlelogo.style.opacity = 1; },9000);
-    setTimeout(() => { mitsuhiro.style.opacity = 1; }, 9000);
+    setTimeout(() => { mitsuhiro.style.opacity = 1; },9000);
     setTimeout(() => { titleGuide.style.opacity = 1; },9000);
+    setTimeout(() => { titleChoice.style.opacity = 1; },9000);
 }
 title();
 
@@ -43,4 +45,4 @@ document.addEventListener('keydown', (event) => {
       updateSelection(prevIndex);
     }
 });
-updateSelection(0);
+updateSelection(0); //初期表示
