@@ -35,6 +35,38 @@ const COLS = MONO_DREAM[0].length;
 const canvas = document.getElementById("game-canvas");
 const ctx = canvas.getContext("2d");
 
+const SPRITE_COLS = 4; // 横4コマ
+const SPRITE_ROWS = 3; // 縦3行
+let processedSpriteSheet = null; // 白背景を透過した後の画像
+
+const rawSpriteImg = new Image();
+rawSpriteImg.src = "assets/images/characters/mitsuhiro.png"; // 保存した画像ファイル名
+
+rawSpriteImg.onload = () => {
+    // 白い背景を自動で透明化する処理
+    const offCanvas = document.createElement("canvas");
+    offCanvas.width = rawSpriteImg.width;
+    offCanvas.height = rawSpriteImg.height;
+    const offCtx = offCanvas.getContext("2d");
+    offCtx.drawImage(rawSpriteImg, 0, 0);
+
+    try {
+    const imgData = offCtx.getImageData(0, 0, offCanvas.width, offCanvas.height);
+    const data = imgData.data;
+    for (let i = 0; i < data.length; i += 4) {
+        // R, G, B がすべて 240 以上の白っぽいピクセルを透明(alpha = 0)にする
+        if (data[i] > 240 && data[i + 1] > 240 && data[i + 2] > 240) {
+        data[i + 3] = 0;
+        }
+    }
+    offCtx.putImageData(imgData, 0, 0);
+    processedSpriteSheet = offCanvas;
+    } catch (e) {
+    // ローカル環境等でピクセル操作制限がかかった場合はそのまま表示
+    processedSpriteSheet = rawSpriteImg;
+    }
+};
+
 const state = {
 isRunning: false, // action() が呼ばれるまで false
 animationId: null,
@@ -52,106 +84,136 @@ moveCooldown: 0,
 
 // 通行可能かどうかの判定（MONO_DREAM用に修正）
 function isWalkable(tile) {
-return tile === T.floor;
+    return tile === T.floor;
 }
 
 function resizeCanvas() {
-const dpr = window.devicePixelRatio || 1;
-canvas.width = Math.floor(window.innerWidth * dpr);
-canvas.height = Math.floor(window.innerHeight * dpr);
-canvas.style.width = `${window.innerWidth}px`;
-canvas.style.height = `${window.innerHeight}px`;
-ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    const dpr = window.devicePixelRatio || 1;
+    canvas.width = Math.floor(window.innerWidth * dpr);
+    canvas.height = Math.floor(window.innerHeight * dpr);
+    canvas.style.width = `${window.innerWidth}px`;
+    canvas.style.height = `${window.innerHeight}px`;
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    ctx.imageSmoothingEnabled = false;
 }
 
 function tryMove(dx, dy, facing) {
-state.player.facing = facing;
-const nx = state.player.gridX + dx;
-const ny = state.player.gridY + dy;
+    state.player.facing = facing;
+    const nx = state.player.gridX + dx;
+    const ny = state.player.gridY + dy;
 
-if (nx < 0 || nx >= COLS || ny < 0 || ny >= ROWS) return false;
-// SCHOOL_MAP ではなく MONO_DREAM を参照
-if (!isWalkable(MONO_DREAM[ny][nx])) return false;
+    if (nx < 0 || nx >= COLS || ny < 0 || ny >= ROWS) return false;
+    if (!isWalkable(MONO_DREAM[ny][nx])) return false;
 
-state.player.gridX = nx;
-state.player.gridY = ny;
-return true;
-}
+    state.player.gridX = nx;
+    state.player.gridY = ny;
+    return true;
+  }
 
 function update(dt) {
-if (state.moveCooldown > 0) state.moveCooldown -= dt;
+    if (state.moveCooldown > 0) state.moveCooldown -= dt;
 
-if (state.heldDirections.length > 0 && state.moveCooldown <= 0) {
-    const dir = state.heldDirections[state.heldDirections.length - 1];
-    let moved = false;
-    if (dir === "up") moved = tryMove(0, -1, "up");
-    else if (dir === "down") moved = tryMove(0, 1, "down");
-    else if (dir === "left") moved = tryMove(-1, 0, "left");
-    else if (dir === "right") moved = tryMove(1, 0, "right");
-    state.moveCooldown = moved ? 0.13 : 0.16;
-}
+    if (state.heldDirections.length > 0 && state.moveCooldown <= 0) {
+        const dir = state.heldDirections[state.heldDirections.length - 1];
+        let moved = false;
+        if (dir === "up") moved = tryMove(0, -1, "up");
+        else if (dir === "down") moved = tryMove(0, 1, "down");
+        else if (dir === "left") moved = tryMove(-1, 0, "left");
+        else if (dir === "right") moved = tryMove(1, 0, "right");
+        state.moveCooldown = moved ? 0.14 : 0.16;
+    }
 
-const tx = state.player.gridX * TILE_SIZE;
-const ty = state.player.gridY * TILE_SIZE;
-const lerp = 1 - Math.pow(0.0005, dt);
+    const tx = state.player.gridX * TILE_SIZE;
+    const ty = state.player.gridY * TILE_SIZE;
+    const lerp = 1 - Math.pow(0.0005, dt);
 
-state.player.pixelX += (tx - state.player.pixelX) * lerp;
-state.player.pixelY += (ty - state.player.pixelY) * lerp;
-if (Math.abs(tx - state.player.pixelX) < 0.2) state.player.pixelX = tx;
-if (Math.abs(ty - state.player.pixelY) < 0.2) state.player.pixelY = ty;
+    const dist = Math.hypot(tx - state.player.pixelX, ty - state.player.pixelY);
+    state.player.isMoving = dist > 1.0 || state.heldDirections.length > 0;
 
-const targetCamX = state.player.pixelX + TILE_SIZE / 2 - window.innerWidth / 2;
-const targetCamY = state.player.pixelY + TILE_SIZE / 2 - window.innerHeight / 2;
-const camLerp = 1 - Math.pow(0.002, dt);
+    state.player.pixelX += (tx - state.player.pixelX) * lerp;
+    state.player.pixelY += (ty - state.player.pixelY) * lerp;
+    if (Math.abs(tx - state.player.pixelX) < 0.2) state.player.pixelX = tx;
+    if (Math.abs(ty - state.player.pixelY) < 0.2) state.player.pixelY = ty;
 
-state.camera.x += (targetCamX - state.camera.x) * camLerp;
-state.camera.y += (targetCamY - state.camera.y) * camLerp;
+    // 歩行アニメーションのコマ送り（立ち → 右足 → 立ち → 左足）
+    if (state.player.isMoving) {
+        state.player.animTimer += dt;
+        if (state.player.animTimer >= 0.12) {
+            state.player.animTimer = 0;
+            state.player.animStep = (state.player.animStep + 1) % 4;
+        }
+    } else {
+        state.player.animStep = 0;
+        state.player.animTimer = 0;
+    }
+
+    const targetCamX = state.player.pixelX + TILE_SIZE / 2 - window.innerWidth / 2;
+    const targetCamY = state.player.pixelY + TILE_SIZE / 2 - window.innerHeight / 2;
+    const camLerp = 1 - Math.pow(0.002, dt);
+
+    state.camera.x += (targetCamX - state.camera.x) * camLerp;
+    state.camera.y += (targetCamY - state.camera.y) * camLerp;
 }
 
 // 塗りつぶし処理を追加（隙間防止の0.6px重ね描き）
 function drawMonoDreamFloor(x, y, s) {
-ctx.fillStyle = "#000000";
-ctx.fillRect(x - 0.3, y - 0.3, s + 0.6, s + 0.6);
+    ctx.fillStyle = "#000000";
+    ctx.fillRect(x - 0.3, y - 0.3, s + 0.6, s + 0.6);
 }
 
 function drawPlayer(camX, camY) {
-    const pad = 9;
-    const size = TILE_SIZE - pad * 2;
-    const x = state.player.pixelX - camX + pad;
-    const y = state.player.pixelY - camY + pad;
+    const drawSize = TILE_SIZE * 1.15; // マスより少し大きめに描くとRPGらしくなる
+    const x = state.player.pixelX - camX + (TILE_SIZE - drawSize) / 2;
+    const y = state.player.pixelY - camY + (TILE_SIZE - drawSize) / 2 - 4;
 
-    ctx.fillStyle = "rgba(0, 0, 0, 0.35)";
-    ctx.beginPath();
-    ctx.roundRect(x + 2, y + 4, size, size, 9);
-    ctx.fill();
+    if (!processedSpriteSheet) return;
 
-    ctx.fillStyle = "#ef4444";
-    ctx.beginPath();
-    ctx.roundRect(x, y, size, size, 9);
-    ctx.fill();
+    const frameW = processedSpriteSheet.width / SPRITE_COLS;
+    const frameH = processedSpriteSheet.height / SPRITE_ROWS;
 
-    ctx.strokeStyle = "#ffffff";
-    ctx.lineWidth = 2.5;
-    ctx.stroke();
-
-    ctx.fillStyle = "#ffffff";
-    const cx = x + size / 2;
-    const cy = y + size / 2;
+    // 向きに応じた行（row）と左右反転フラグ
+    let row = 0;
+    let flipX = false;
     const f = state.player.facing;
 
-    if (f === "left" || f === "right") {
-        const ox = f === "left" ? -5 : 5;
-        ctx.beginPath();
-        ctx.arc(cx + ox, cy - 5, 2.6, 0, Math.PI * 2);
-        ctx.arc(cx + ox, cy + 5, 2.6, 0, Math.PI * 2);
-        ctx.fill();
-    } else {
-        const oy = f === "up" ? -5 : 5;
-        ctx.beginPath();
-        ctx.arc(cx - 5, cy + oy, 2.6, 0, Math.PI * 2);
-        ctx.arc(cx + 5, cy + oy, 2.6, 0, Math.PI * 2);
-        ctx.fill();
+    if (f === "down") {
+        row = 0; // 1行目: 正面
+    } else if (f === "up") {
+        row = 1; // 2行目: 後ろ姿
+    } else if (f === "right") {
+        row = 2; // 3行目: 右向き
+    } else if (f === "left") {
+        row = 2; // 3行目: 右向きを左右反転して左向きにする！
+        flipX = true;
     }
+
+    // 歩行サイクル [0:立ち, 1:一歩目, 0:立ち, 2:二歩目]
+    const walkCycle = [0, 1, 0, 2];
+    const col = walkCycle[state.player.animStep];
+
+    const srcX = col * frameW;
+    const srcY = row * frameH;
+
+    ctx.save();
+    ctx.imageSmoothingEnabled = false;
+
+    if (flipX) {
+        // 左右反転して描画
+        ctx.translate(x + drawSize, y);
+        ctx.scale(-1, 1);
+        ctx.drawImage(
+            processedSpriteSheet,
+            srcX, srcY, frameW, frameH,
+            0, 0, drawSize, drawSize
+        );
+    } else {
+        ctx.drawImage(
+            processedSpriteSheet,
+            srcX, srcY, frameW, frameH,
+            x, y, drawSize, drawSize
+        );
+    }
+    ctx.restore();
 }
 
 function render() {
