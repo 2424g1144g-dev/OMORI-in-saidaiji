@@ -195,6 +195,8 @@ body {
     overflow: hidden;
     z-index: 100000;
     opacity: 0;
+    /* 上から下へ白から黒へのグラデーション */
+    background: linear-gradient(to bottom, #ffffff 70%, #000000 100%);
 }
 .sidebar.left {
     left: 0;
