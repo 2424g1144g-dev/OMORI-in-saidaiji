@@ -36,6 +36,7 @@ function updateSelection(index) {
 function titleExecute(index) {
     if (index === 0) {
         const fade = document.getElementById("fade");
+        const fadeWhite = document.getElementById("fadeWhite");
         const title = document.getElementById("title");
         const side = document.querySelectorAll(".sidebar");
         const place = document.querySelector(".placeholder")
@@ -47,8 +48,10 @@ function titleExecute(index) {
                 element.style.opacity = "1";
             });
         }, 1500); 
-        setTimeout(() => { place.style.opacity = 0;}, 1500);
-        setTimeout(() => { })
+        setTimeout(() => { place.style.opacity = 0.3;}, 1500);
+        setTimeout(() => { fadeWhite.style.display = "block";
+            fadeWhite.style.opacity = 0;
+        }, 1500);
     } else if (index === 1) {
         alert("つづけるを選択");
     } else if (index === 2) {
