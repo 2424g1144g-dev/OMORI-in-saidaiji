@@ -50,7 +50,9 @@ function titleExecute(index) {
         }, 1500); 
         setTimeout(() => { place.style.opacity = 1;}, 1500);
         setTimeout(() => { fadeWhite.style.display = "block";
-            fadeWhite.style.opacity = 0;
+            setTimeout(() => {
+                fadeWhite.style.opacity = 0;
+            },100)
         }, 1500);
     } else if (index === 1) {
         alert("つづけるを選択");
