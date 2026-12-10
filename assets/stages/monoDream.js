@@ -240,19 +240,12 @@ window.addEventListener("resize", () => {
 // ==========================================
 function action() {
     if (state.isRunning) return; // 二重起動防止
-
-    // テスト用ボタンがあれば消す
-    const btn = document.getElementById("test-btn");
-    if (btn) btn.style.display = "none";
-
     // キャンバスを表示状態にする
     canvas.style.display = "block";
     resizeCanvas();
-
     // カメラをプレイヤーの初期位置に合わせる
     state.camera.x = state.player.pixelX + TILE_SIZE / 2 - window.innerWidth / 2;
     state.camera.y = state.player.pixelY + TILE_SIZE / 2 - window.innerHeight / 2;
-
     // ループ開始
     state.isRunning = true;
     lastTime = performance.now();
