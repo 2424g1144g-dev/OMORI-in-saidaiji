@@ -127,6 +127,7 @@ const SPRITE_COLS = 4;
 const state = {
     isRunning: false,
     animationId: null,
+    autoDash: false,
     isDashPressed: false,
     player: {
         gridX: 2,
@@ -144,13 +145,31 @@ const state = {
     heldDirections: [],
 };
 
+// ★ オートダッシュ設定とShiftキー状態から現在のダッシュ状態を判定
+// autoDashがOFFのとき: Shift押下でダッシュ
+// autoDashがONのとき : 通常ダッシュ、Shift押下で歩き
+function isCurrentlyDashing() {
+    return state.autoDash !== state.isShiftPressed;
+}
+
+
+// ★ 外部（サイト側の設定メニューなど）からオートダッシュを切り替える関数
+window.setAutoDash = function(enabled) {
+    state.autoDash = Boolean(enabled);
+    try {
+        localStorage.setItem("autoDash", state.autoDash ? "1" : "0");
+    } catch (e) {}
+};
+
+window.getAutoDash = function() {
+    return state.autoDash;
+};
 
 window.addEventListener("keydown", (e) => {
     if (!state.isRunning) return;
 
-    // ★ Shiftキーが押されたらダッシュON
     if (e.key === "Shift") {
-        state.isDashPressed = true;
+        state.isShiftPressed = true;
     }
 
     const dir = keyToDir(e.key);
@@ -161,9 +180,8 @@ window.addEventListener("keydown", (e) => {
 });
 
 window.addEventListener("keyup", (e) => {
-    // ★ Shiftキーを離したらダッシュOFF
     if (e.key === "Shift") {
-        state.isDashPressed = false;
+        state.isShiftPressed = false;
     }
 
     const dir = keyToDir(e.key);
@@ -172,7 +190,7 @@ window.addEventListener("keyup", (e) => {
 
 window.addEventListener("blur", () => {
     state.heldDirections = [];
-    state.isDashPressed = false; // ウィンドウから外れたらダッシュも解除
+    state.isShiftPressed = false;
 });
 
 
@@ -213,6 +231,7 @@ function update(dt) {
     const dy = targetY - p.pixelY;
     const dist = Math.hypot(dx, dy);
 
+    const dashing = isCurrentlyDashing();
     // ★ Shiftキーが押されていればダッシュ速度、そうでなければ歩き速度
     const currentSpeed = state.isDashPressed ? p.dashSpeed : p.walkSpeed;
 
@@ -395,6 +414,12 @@ window.addEventListener("resize", () => {
 window.action = function() {
     if (state.isRunning) return; // 二重起動防止
     // キャンバスを表示状態にする
+
+    // 保存されたオートダッシュ設定があれば復元
+    try {
+        const saved = localStorage.getItem("autoDash");
+        if (saved !== null) state.autoDash = saved === "1";
+    } catch (e) {}
     canvas.style.display = "block";
     resizeCanvas();
     // カメラをプレイヤーの初期位置に合わせる
