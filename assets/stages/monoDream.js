@@ -68,18 +68,21 @@ rawSpriteImg.onload = () => {
 };
 
 const state = {
-isRunning: false, // action() が呼ばれるまで false
-animationId: null,
-player: {
-    gridX: 2, // MONO_DREAMの通路(1)の上からスタート
-    gridY: 4,
-    pixelX: 2 * TILE_SIZE,
-    pixelY: 4 * TILE_SIZE,
-    facing: "right",
-},
-camera: { x: 0, y: 0 },
-heldDirections: [],
-moveCooldown: 0,
+    isRunning: false,
+    animationId: null,
+    player: {
+        gridX: 2,
+        gridY: 4,
+        pixelX: 2 * TILE_SIZE,
+        pixelY: 4 * TILE_SIZE,
+        facing: "down",
+        animTimer: 0,
+        animStep: 0,
+        isMoving: false,
+        speed: 240, // 1秒間に進むピクセル数（数字を大きくすると速くなる）
+    },
+    camera: { x: 0, y: 0 },
+    heldDirections: [],
 };
 
 // 通行可能かどうかの判定（MONO_DREAM用に修正）
@@ -111,48 +114,61 @@ function tryMove(dx, dy, facing) {
   }
 
 function update(dt) {
-    if (state.moveCooldown > 0) state.moveCooldown -= dt;
+    const p = state.player;
+    const targetX = p.gridX * TILE_SIZE;
+    const targetY = p.gridY * TILE_SIZE;
 
-    if (state.heldDirections.length > 0 && state.moveCooldown <= 0) {
-        const dir = state.heldDirections[state.heldDirections.length - 1];
-        let moved = false;
-        if (dir === "up") moved = tryMove(0, -1, "up");
-        else if (dir === "down") moved = tryMove(0, 1, "down");
-        else if (dir === "left") moved = tryMove(-1, 0, "left");
-        else if (dir === "right") moved = tryMove(1, 0, "right");
-        state.moveCooldown = moved ? 0.14 : 0.16;
+    const dx = targetX - p.pixelX;
+    const dy = targetY - p.pixelY;
+    const dist = Math.hypot(dx, dy);
+
+    if (dist > 0) {
+        // 目標マスに向かって一定スピードで移動
+        p.isMoving = true;
+        const step = p.speed * dt;
+
+        if (dist <= step) {
+            // 目標マスにピッタリ到着
+            p.pixelX = targetX;
+            p.pixelY = targetY;
+        } else {
+            // まだ途中なら等速で進む
+            p.pixelX += (dx / dist) * step;
+            p.pixelY += (dy / dist) * step;
+        }
     }
 
-    const tx = state.player.gridX * TILE_SIZE;
-    const ty = state.player.gridY * TILE_SIZE;
-    const lerp = 1 - Math.pow(0.0005, dt);
+    // マスにピッタリ到着していて、かつキーが押されていたら即座に次のマスへ出発！
+    if (p.pixelX === p.gridX * TILE_SIZE && p.pixelY === p.gridY * TILE_SIZE) {
+        if (state.heldDirections.length > 0) {
+            const dir = state.heldDirections[state.heldDirections.length - 1];
+            let moved = false;
+            if (dir === "up") moved = tryMove(0, -1, "up");
+            else if (dir === "down") moved = tryMove(0, 1, "down");
+            else if (dir === "left") moved = tryMove(-1, 0, "left");
+            else if (dir === "right") moved = tryMove(1, 0, "right");
 
-    const dist = Math.hypot(tx - state.player.pixelX, ty - state.player.pixelY);
-    state.player.isMoving = dist > 1.0 || state.heldDirections.length > 0;
+            p.isMoving = moved;
+        } else {
+            p.isMoving = false;
+        }
+    }
 
-    state.player.pixelX += (tx - state.player.pixelX) * lerp;
-    state.player.pixelY += (ty - state.player.pixelY) * lerp;
-    if (Math.abs(tx - state.player.pixelX) < 0.2) state.player.pixelX = tx;
-    if (Math.abs(ty - state.player.pixelY) < 0.2) state.player.pixelY = ty;
-
-    // 歩行アニメーションのコマ送り（立ち → 右足 → 立ち → 左足）
-    if (state.player.isMoving) {
-        state.player.animTimer += dt;
-        if (state.player.animTimer >= 0.12) {
-            state.player.animTimer = 0;
-            state.player.animStep = (state.player.animStep + 1) % 4;
+    // 歩行アニメーションのコマ送り
+    if (p.isMoving) {
+        p.animTimer += dt;
+        if (p.animTimer >= 0.14) {
+            p.animTimer = 0;
+            p.animStep = (p.animStep + 1) % 4;
         }
     } else {
-        state.player.animStep = 0;
-        state.player.animTimer = 0;
+        p.animStep = 0;
+        p.animTimer = 0;
     }
 
-    const targetCamX = state.player.pixelX + TILE_SIZE / 2 - window.innerWidth / 2;
-    const targetCamY = state.player.pixelY + TILE_SIZE / 2 - window.innerHeight / 2;
-    const camLerp = 1 - Math.pow(0.002, dt);
-
-    state.camera.x += (targetCamX - state.camera.x) * camLerp;
-    state.camera.y += (targetCamY - state.camera.y) * camLerp;
+    // カメラをプレイヤーの現在座標にピタッと合わせる（ブレ防止）
+    state.camera.x = Math.round(p.pixelX + TILE_SIZE / 2 - window.innerWidth / 2);
+    state.camera.y = Math.round(p.pixelY + TILE_SIZE / 2 - window.innerHeight / 2);
 }
 
 // 塗りつぶし処理を追加（隙間防止の0.6px重ね描き）
