@@ -47,7 +47,7 @@ function titleExecute(index) {
                 element.style.opacity = "1";
             });
         }, 1500); 
-        setTimeout(() => { place.style.opacity = 0.3;}, 1500);
+        setTimeout(() => { place.style.opacity = 0;}, 1500);
         setTimeout(() => { })
     } else if (index === 1) {
         alert("つづけるを選択");
