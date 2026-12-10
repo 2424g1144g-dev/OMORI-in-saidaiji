@@ -174,3 +174,31 @@ body {
 #fade.show {
     opacity: 1;
 }
+
+
+/*ゲームスクリーン*/
+.placeholder {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 100vw;
+    height: 100vh;
+    opacity: 0.3;
+    z-index: 6000;
+}
+.sidebar {
+    position: absolute;
+    top: 0;
+    width: 15vw;
+    height: 100vh;
+    background: black;
+    overflow: hidden;
+    z-index: 100000;
+
+}
+.sidebar.left {
+    left: 0;
+}
+.sidebar.right {
+    right: 0;
+}
