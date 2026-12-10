@@ -41,7 +41,7 @@ const SPRITE_COLS = 4;
     let frameOffsets = []; // 各コマのズレ補正値 [row][col] = { dx, dy }
 
     const rawSpriteImg = new Image();
-    rawSpriteImg.src = "hero.png";
+    rawSpriteImg.src = "assets/images/characters/mitsuhiro.png";
 
     rawSpriteImg.onload = () => {
         const w = rawSpriteImg.width;
