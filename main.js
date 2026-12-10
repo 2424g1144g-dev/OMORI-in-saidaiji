@@ -42,7 +42,9 @@ function titleExecute(index) {
         fade.classList.add("show");
         setTimeout(() => { title.style.display = "none";},1000);
         setTimeout(() => { fade.classList.remove("show");}, 2000);
-        setTimeout(() => { side.style.opacity = 1;}, 1500);
+        setTimeout(() => { side.forEach(element => {
+            element.style.opacity = "1";
+        })};, 1500);
         setTimeout(() => { place.style.opacity = 0.3;}, 1500);
         setTimeout(() => { })
     } else if (index === 1) {
