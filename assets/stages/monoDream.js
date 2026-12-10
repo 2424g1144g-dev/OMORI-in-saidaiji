@@ -213,51 +213,51 @@ function update(dt) {
     const dy = targetY - p.pixelY;
     const dist = Math.hypot(dx, dy);
 
+    // ★ Shiftキーが押されていればダッシュ速度、そうでなければ歩き速度
+    const currentSpeed = state.isDashPressed ? p.dashSpeed : p.walkSpeed;
+
     if (dist > 0) {
-        // 目標マスに向かって一定スピードで移動
-        p.isMoving = true;
-        const step = p.speed * dt;
+      p.isMoving = true;
+      const step = currentSpeed * dt;
 
-        if (dist <= step) {
-            // 目標マスにピッタリ到着
-            p.pixelX = targetX;
-            p.pixelY = targetY;
-        } else {
-            // まだ途中なら等速で進む
-            p.pixelX += (dx / dist) * step;
-            p.pixelY += (dy / dist) * step;
-        }
+      if (dist <= step) {
+        p.pixelX = targetX;
+        p.pixelY = targetY;
+      } else {
+        p.pixelX += (dx / dist) * step;
+        p.pixelY += (dy / dist) * step;
+      }
     }
 
-    // マスにピッタリ到着していて、かつキーが押されていたら即座に次のマスへ出発！
     if (p.pixelX === p.gridX * TILE_SIZE && p.pixelY === p.gridY * TILE_SIZE) {
-        if (state.heldDirections.length > 0) {
-            const dir = state.heldDirections[state.heldDirections.length - 1];
-            let moved = false;
-            if (dir === "up") moved = tryMove(0, -1, "up");
-            else if (dir === "down") moved = tryMove(0, 1, "down");
-            else if (dir === "left") moved = tryMove(-1, 0, "left");
-            else if (dir === "right") moved = tryMove(1, 0, "right");
+      if (state.heldDirections.length > 0) {
+        const dir = state.heldDirections[state.heldDirections.length - 1];
+        let moved = false;
+        if (dir === "up") moved = tryMove(0, -1, "up");
+        else if (dir === "down") moved = tryMove(0, 1, "down");
+        else if (dir === "left") moved = tryMove(-1, 0, "left");
+        else if (dir === "right") moved = tryMove(1, 0, "right");
 
-            p.isMoving = moved;
-        } else {
-            p.isMoving = false;
-        }
+        p.isMoving = moved;
+      } else {
+        p.isMoving = false;
+      }
     }
 
-    // 歩行アニメーションのコマ送り
+    // ★ ダッシュ中は足踏みアニメーションも速くする（0.14秒 → 0.08秒）
+    const animInterval = state.isDashPressed ? 0.08 : 0.14;
+
     if (p.isMoving) {
-        p.animTimer += dt;
-        if (p.animTimer >= 0.14) {
-            p.animTimer = 0;
-            p.animStep = (p.animStep + 1) % 4;
-        }
-    } else {
-        p.animStep = 0;
+      p.animTimer += dt;
+      if (p.animTimer >= animInterval) {
         p.animTimer = 0;
+        p.animStep = (p.animStep + 1) % 4;
+      }
+    } else {
+      p.animStep = 0;
+      p.animTimer = 0;
     }
 
-    // カメラをプレイヤーの現在座標にピタッと合わせる（ブレ防止）
     state.camera.x = Math.round(p.pixelX + TILE_SIZE / 2 - window.innerWidth / 2);
     state.camera.y = Math.round(p.pixelY + TILE_SIZE / 2 - window.innerHeight / 2);
 }
