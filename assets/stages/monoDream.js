@@ -35,42 +35,89 @@ const COLS = MONO_DREAM[0].length;
 const canvas = document.getElementById("game-canvas");
 const ctx = canvas.getContext("2d");
 
-const SPRITE_COLS = 4; // 横4コマ
-const SPRITE_ROWS = 3; // 縦3行
-let processedSpriteSheet = null; // 白背景を透過した後の画像
+const SPRITE_COLS = 4;
+    const SPRITE_ROWS = 3;
+    let processedSpriteSheet = null;
+    let frameOffsets = []; // 各コマのズレ補正値 [row][col] = { dx, dy }
 
-const rawSpriteImg = new Image();
-rawSpriteImg.src = "assets/images/characters/mitsuhiro.png"; // 保存した画像ファイル名
+    const rawSpriteImg = new Image();
+    rawSpriteImg.src = "hero.png";
 
-rawSpriteImg.onload = () => {
-    const offCanvas = document.createElement("canvas");
-    offCanvas.width = rawSpriteImg.width;
-    offCanvas.height = rawSpriteImg.height;
-    const offCtx = offCanvas.getContext("2d");
-    offCtx.drawImage(rawSpriteImg, 0, 0);
+    rawSpriteImg.onload = () => {
+        const w = rawSpriteImg.width;
+        const h = rawSpriteImg.height;
+        const offCanvas = document.createElement("canvas");
+        offCanvas.width = w;
+        offCanvas.height = h;
+        const offCtx = offCanvas.getContext("2d");
+        offCtx.drawImage(rawSpriteImg, 0, 0);
 
-    try {
-        const imgData = offCtx.getImageData(0, 0, offCanvas.width, offCanvas.height);
-        const data = imgData.data;
+        try {
+            const imgData = offCtx.getImageData(0, 0, w, h);
+            const data = imgData.data;
 
-        for (let i = 0; i < data.length; i += 4) {
-            const r = data[i];
-            const g = data[i + 1];
-            const b = data[i + 2];
-
-            // 1. 白〜明るいグレー（背景のゴミ）を完全に透明にする
-            // ※服の白いライン(やや青みがかった白)は残しつつ、無彩色の白を消す
-            const isGrayish = Math.abs(r - g) < 15 && Math.abs(g - b) < 15;
-            if (isGrayish && r > 175) {
-                data[i + 3] = 0;
+            // 1. 白〜明るいグレーを透明化
+            for (let i = 0; i < data.length; i += 4) {
+                const r = data[i];
+                const g = data[i + 1];
+                const b = data[i + 2];
+                const isGrayish = Math.abs(r - g) < 15 && Math.abs(g - b) < 15;
+                if (isGrayish && r > 110) {
+                    data[i + 3] = 0;
+                }
             }
-            // 2. 黒い輪郭線と白背景が混ざった中間グレーのフリンジも消す
-            else if (isGrayish && r > 110) {
-                data[i + 3] = 0;
+            offCtx.putImageData(imgData, 0, 0);
+
+            // 2. 各コマごとに「キャラの実際の中心X」と「足元のY」を自動計測する
+            const fw = w / SPRITE_COLS;
+            const fh = h / SPRITE_ROWS;
+            frameOffsets = Array.from({ length: SPRITE_ROWS }, () => Array(SPRITE_COLS).fill({ dx: 0, dy: 0 }));
+
+            for (let r = 0; r < SPRITE_ROWS; r++) {
+                let baseCenterX = null;
+                let baseBottomY = null;
+
+                for (let c = 0; c < SPRITE_COLS; c++) {
+                    const startX = Math.floor(c * fw);
+                    const startY = Math.floor(r * fh);
+                    const endX = Math.floor((c + 1) * fw);
+                    const endY = Math.floor((r + 1) * fh);
+
+                    let minX = endX, maxX = startX, maxY = startY;
+                    let found = false;
+
+                    // コマ内の不透明ピクセルの端を探す（隣コマのゴミを拾わないよう内側2pxを探索）
+                    for (let y = startY + 2; y < endY - 2; y++) {
+                        for (let x = startX + 2; x < endX - 2; x++) {
+                        const alpha = data[(y * w + x) * 4 + 3];
+                        if (alpha > 0) {
+                            if (x < minX) minX = x;
+                            if (x > maxX) maxX = x;
+                            if (y > maxY) maxY = y;
+                            found = true;
+                        }
+                    }
+                }
+
+                if (found) {
+                    // コマ内でのキャラの左右中心と足元位置
+                    const centerX = (minX + maxX) / 2 - startX;
+                    const bottomY = maxY - startY;
+
+                    if (c === 0) {
+                        // 0コマ目（立ちポーズ）を基準にする
+                        baseCenterX = centerX;
+                        baseBottomY = bottomY;
+                    }
+
+                    // 基準（立ちポーズ）からのズレ量を記録（元画像ピクセル単位）
+                    frameOffsets[r][c] = {
+                        dx: baseCenterX - centerX,
+                        dy: baseBottomY - bottomY,
+                    };
+                }
             }
         }
-
-        offCtx.putImageData(imgData, 0, 0);
         processedSpriteSheet = offCanvas;
     } catch (e) {
         processedSpriteSheet = rawSpriteImg;
@@ -188,57 +235,60 @@ function drawMonoDreamFloor(x, y, s) {
 }
 
 function drawPlayer(camX, camY) {
-    const drawSize = TILE_SIZE * 1.15; // マスより少し大きめに描くとRPGらしくなる
-    const x = state.player.pixelX - camX + (TILE_SIZE - drawSize) / 2;
-    const y = state.player.pixelY - camY + (TILE_SIZE - drawSize) / 2 - 4;
+    const drawSize = TILE_SIZE * 1.15;
+    let x = state.player.pixelX - camX + (TILE_SIZE - drawSize) / 2;
+    let y = state.player.pixelY - camY + (TILE_SIZE - drawSize) / 2 - 4;
 
     if (!processedSpriteSheet) return;
 
     const frameW = processedSpriteSheet.width / SPRITE_COLS;
     const frameH = processedSpriteSheet.height / SPRITE_ROWS;
 
-    // 向きに応じた行（row）と左右反転フラグ
     let row = 0;
     let flipX = false;
     const f = state.player.facing;
 
     if (f === "down") {
-        row = 0; // 1行目: 正面
+        row = 0;
     } else if (f === "up") {
-        row = 1; // 2行目: 後ろ姿
+        row = 1;
     } else if (f === "right") {
-        row = 2; // 3行目: 右向き
+        row = 2;
     } else if (f === "left") {
-        row = 2; // 3行目: 右向きを左右反転して左向きにする！
+        row = 2;
         flipX = true;
     }
 
-    // 歩行サイクル [0:立ち, 1:一歩目, 0:立ち, 2:二歩目]
     const walkCycle = [0, 1, 0, 2];
     const col = walkCycle[state.player.animStep];
 
-    const srcX = col * frameW;
-    const srcY = row * frameH;
+    // ★ 自動計測したズレ補正を画面サイズに合わせて適用
+    const offset = frameOffsets[row]?.[col] || { dx: 0, dy: 0 };
+    const scaleX = drawSize / frameW;
+    const scaleY = drawSize / frameH;
+
+    // 左右反転時はX方向の補正も反転させる
+    x += (flipX ? -offset.dx : offset.dx) * scaleX;
+    y += offset.dy * scaleY;
+
+    // 隣コマの端が滲まないように内側を1pxトリミングして切り抜く
+    const trim = 1;
+    const srcX = col * frameW + trim;
+    const srcY = row * frameH + trim;
+    const srcW = frameW - trim * 2;
+    const srcH = frameH - trim * 2;
 
     ctx.save();
     ctx.imageSmoothingEnabled = false;
 
     if (flipX) {
-        // 左右反転して描画
         ctx.translate(x + drawSize, y);
         ctx.scale(-1, 1);
-        ctx.drawImage(
-            processedSpriteSheet,
-            srcX, srcY, frameW, frameH,
-            0, 0, drawSize, drawSize
-        );
+        ctx.drawImage(processedSpriteSheet, srcX, srcY, srcW, srcH, 0, 0, drawSize, drawSize);
     } else {
-        ctx.drawImage(
-            processedSpriteSheet,
-            srcX, srcY, frameW, frameH,
-            x, y, drawSize, drawSize
-        );
+        ctx.drawImage(processedSpriteSheet, srcX, srcY, srcW, srcH, x, y, drawSize, drawSize);
     }
+
     ctx.restore();
 }
 
