@@ -217,3 +217,11 @@ body {
 .sidebar.right {
     right: 0;
 }
+
+#game-canvas {
+    display: none;
+    width: 100vw;
+    height: 100vh;
+    touch-action: none;
+    z-index: 1000;
+}

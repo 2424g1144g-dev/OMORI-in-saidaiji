@@ -39,7 +39,6 @@ function titleExecute(index) {
         const fadeWhite = document.getElementById("fadeWhite");
         const title = document.getElementById("title");
         const side = document.querySelectorAll(".sidebar");
-        const place = document.querySelector(".placeholder")
         fade.classList.add("show");
         setTimeout(() => { title.style.display = "none";},1000);
         setTimeout(() => { fade.classList.remove("show");}, 2000);
@@ -48,7 +47,7 @@ function titleExecute(index) {
                 element.style.opacity = "1";
             });
         }, 1500); 
-        setTimeout(() => { place.style.opacity = 1;}, 1500);
+        setTimeout(() => { action();}, 1500);
         setTimeout(() => { fadeWhite.style.display = "block";
             setTimeout(() => {
                 fadeWhite.style.opacity = 0;
