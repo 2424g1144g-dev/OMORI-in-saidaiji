@@ -183,7 +183,7 @@ body {
     height: 100vh;
     background: white;
     z-index: 33500;
-    opacity: 0;
+    opacity: 1;
     transition: opacity 2s linear;
     pointer-events: none;
 }
