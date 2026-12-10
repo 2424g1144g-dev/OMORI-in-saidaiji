@@ -238,7 +238,7 @@ window.addEventListener("resize", () => {
 // ==========================================
 // ★ 任意のタイミングで呼び出して表示・開始する関数
 // ==========================================
-function action() {
+window.action = function() {
     if (state.isRunning) return; // 二重起動防止
     // キャンバスを表示状態にする
     canvas.style.display = "block";

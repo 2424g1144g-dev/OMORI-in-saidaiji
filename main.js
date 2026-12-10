@@ -47,7 +47,7 @@ function titleExecute(index) {
                 element.style.opacity = "1";
             });
         }, 1500); 
-        setTimeout(() => { action();}, 1500);
+        setTimeout(() => { window.action();}, 1500);
         setTimeout(() => { fadeWhite.style.display = "block";
             setTimeout(() => {
                 fadeWhite.style.opacity = 0;
