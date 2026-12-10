@@ -52,7 +52,7 @@ function titleExecute(index) {
         setTimeout(() => { fadeWhite.style.display = "block";
             setTimeout(() => {
                 fadeWhite.style.opacity = 0;
-            },100)
+            },2000)
         }, 1500);
     } else if (index === 1) {
         alert("つづけるを選択");
