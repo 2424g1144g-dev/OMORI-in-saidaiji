@@ -375,24 +375,6 @@ function keyToDir(key) {
     return null;
 }
 
-window.addEventListener("keydown", (e) => {
-    if (!state.isRunning) return; // 起動前は無視
-    const dir = keyToDir(e.key);
-    if (dir) {
-        e.preventDefault();
-        addDirection(dir);
-    }
-});
-
-window.addEventListener("keyup", (e) => {
-    const dir = keyToDir(e.key);
-    if (dir) removeDirection(dir);
-});
-
-window.addEventListener("blur", () => {
-    state.heldDirections = [];
-});
-
 window.addEventListener("resize", () => {
     if (state.isRunning) resizeCanvas();
     });
