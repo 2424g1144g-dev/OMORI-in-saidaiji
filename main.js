@@ -37,9 +37,14 @@ function titleExecute(index) {
     if (index === 0) {
         const fade = document.getElementById("fade");
         const title = document.getElementById("title");
+        const side = document.querySelector(".sidebar");
+        const place = document.querySelector(".placeholder")
         fade.classList.add("show");
         setTimeout(() => { title.style.display = "none";},1000);
-        setTimeout(() => { fade.classList.remove("show");}, 2000)
+        setTimeout(() => { fade.classList.remove("show");}, 2000);
+        setTimeout(() => { side.style.opacity = 1;}, 1500);
+        setTimeout(() => { place.style.opacity = 0.3;}, 1500);
+        setTimeout(() => { })
     } else if (index === 1) {
         alert("つづけるを選択");
     } else if (index === 2) {
