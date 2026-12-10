@@ -34,6 +34,7 @@ function updateSelection(index) {
     });
 }
 function titleExecute(index) {
+    flag = "titleChoiced";
     if (index === 0) {
         const fade = document.getElementById("fade");
         const fadeWhite = document.getElementById("fadeWhite");
@@ -73,7 +74,7 @@ document.addEventListener('keydown', (event) => {
     }
 });
 document.addEventListener('keydown', (event) => {
-    if (event.key === 'Enter' && flag == "title") {
+    if (event.key === 'z' && flag == "title") {
         titleExecute(titleCurrentIndex)
     }
 })
