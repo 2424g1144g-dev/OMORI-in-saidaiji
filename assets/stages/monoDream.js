@@ -43,7 +43,6 @@ const rawSpriteImg = new Image();
 rawSpriteImg.src = "assets/images/characters/mitsuhiro.png"; // 保存した画像ファイル名
 
 rawSpriteImg.onload = () => {
-    // 白い背景を自動で透明化する処理
     const offCanvas = document.createElement("canvas");
     offCanvas.width = rawSpriteImg.width;
     offCanvas.height = rawSpriteImg.height;
@@ -51,19 +50,30 @@ rawSpriteImg.onload = () => {
     offCtx.drawImage(rawSpriteImg, 0, 0);
 
     try {
-    const imgData = offCtx.getImageData(0, 0, offCanvas.width, offCanvas.height);
-    const data = imgData.data;
-    for (let i = 0; i < data.length; i += 4) {
-        // R, G, B がすべて 240 以上の白っぽいピクセルを透明(alpha = 0)にする
-        if (data[i] > 240 && data[i + 1] > 240 && data[i + 2] > 240) {
-        data[i + 3] = 0;
+        const imgData = offCtx.getImageData(0, 0, offCanvas.width, offCanvas.height);
+        const data = imgData.data;
+
+        for (let i = 0; i < data.length; i += 4) {
+            const r = data[i];
+            const g = data[i + 1];
+            const b = data[i + 2];
+
+            // 1. 白〜明るいグレー（背景のゴミ）を完全に透明にする
+            // ※服の白いライン(やや青みがかった白)は残しつつ、無彩色の白を消す
+            const isGrayish = Math.abs(r - g) < 15 && Math.abs(g - b) < 15;
+            if (isGrayish && r > 175) {
+                data[i + 3] = 0;
+            }
+            // 2. 黒い輪郭線と白背景が混ざった中間グレーのフリンジも消す
+            else if (isGrayish && r > 110) {
+                data[i + 3] = 0;
+            }
         }
-    }
-    offCtx.putImageData(imgData, 0, 0);
-    processedSpriteSheet = offCanvas;
+
+        offCtx.putImageData(imgData, 0, 0);
+        processedSpriteSheet = offCanvas;
     } catch (e) {
-    // ローカル環境等でピクセル操作制限がかかった場合はそのまま表示
-    processedSpriteSheet = rawSpriteImg;
+        processedSpriteSheet = rawSpriteImg;
     }
 };
 
