@@ -168,9 +168,8 @@ window.getAutoDash = function() {
 window.addEventListener("keydown", (e) => {
     if (!state.isRunning) return;
 
-    if (e.key === "Shift") {
-        state.isShiftPressed = true;
-    }
+    // どのキーを押したときも e.shiftKey の最新状態と同期させる（取りこぼし防止）
+    state.isShiftPressed = e.shiftKey;
 
     const dir = keyToDir(e.key);
     if (dir) {
@@ -180,9 +179,7 @@ window.addEventListener("keydown", (e) => {
 });
 
 window.addEventListener("keyup", (e) => {
-    if (e.key === "Shift") {
-        state.isShiftPressed = false;
-    }
+    state.isShiftPressed = e.shiftKey;
 
     const dir = keyToDir(e.key);
     if (dir) removeDirection(dir);
@@ -233,7 +230,7 @@ function update(dt) {
 
     const dashing = isCurrentlyDashing();
     // ★ Shiftキーが押されていればダッシュ速度、そうでなければ歩き速度
-    const currentSpeed = state.isDashPressed ? p.dashSpeed : p.walkSpeed;
+    const currentSpeed = dashing ? p.dashSpeed : p.walkSpeed;
 
     if (dist > 0) {
       p.isMoving = true;
@@ -264,7 +261,7 @@ function update(dt) {
     }
 
     // ★ ダッシュ中は足踏みアニメーションも速くする（0.14秒 → 0.08秒）
-    const animInterval = state.isDashPressed ? 0.08 : 0.14;
+    const animInterval = dashing ? 0.08 : 0.14;
 
     if (p.isMoving) {
       p.animTimer += dt;
