@@ -137,7 +137,7 @@ const state = {
         animTimer: 0,
         animStep: 0,
         isMoving: false,
-        speed: 240, // 1秒間に進むピクセル数（数字を大きくすると速くなる）
+        walkSpeed: 240, // 1秒間に進むピクセル数（数字を大きくすると速くなる）
         dashSpeed: 400,
     },
     camera: { x: 0, y: 0 },
