@@ -127,6 +127,7 @@ const SPRITE_COLS = 4;
 const state = {
     isRunning: false,
     animationId: null,
+    isDashPressed: false,
     player: {
         gridX: 2,
         gridY: 4,
@@ -137,10 +138,43 @@ const state = {
         animStep: 0,
         isMoving: false,
         speed: 240, // 1秒間に進むピクセル数（数字を大きくすると速くなる）
+        dashSpeed: 400,
     },
     camera: { x: 0, y: 0 },
     heldDirections: [],
 };
+
+
+window.addEventListener("keydown", (e) => {
+    if (!state.isRunning) return;
+
+    // ★ Shiftキーが押されたらダッシュON
+    if (e.key === "Shift") {
+        state.isDashPressed = true;
+    }
+
+    const dir = keyToDir(e.key);
+    if (dir) {
+        e.preventDefault();
+        addDirection(dir);
+    }
+});
+
+window.addEventListener("keyup", (e) => {
+    // ★ Shiftキーを離したらダッシュOFF
+    if (e.key === "Shift") {
+        state.isDashPressed = false;
+    }
+
+    const dir = keyToDir(e.key);
+    if (dir) removeDirection(dir);
+});
+
+window.addEventListener("blur", () => {
+    state.heldDirections = [];
+    state.isDashPressed = false; // ウィンドウから外れたらダッシュも解除
+});
+
 
 // 通行可能かどうかの判定（MONO_DREAM用に修正）
 function isWalkable(tile) {
