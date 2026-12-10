@@ -37,7 +37,7 @@ function titleExecute(index) {
     if (index === 0) {
         const fade = document.getElementById("fade");
         const title = document.getElementById("title");
-        const side = document.querySelector(".sidebar");
+        const side = document.querySelectorAll(".sidebar");
         const place = document.querySelector(".placeholder")
         fade.classList.add("show");
         setTimeout(() => { title.style.display = "none";},1000);
