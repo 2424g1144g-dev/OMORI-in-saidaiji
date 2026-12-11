@@ -333,6 +333,12 @@ body {
     to { visibility: hidden; }
 }
 
+.dialog.hidden,
+.speaker.hidden,
+.dialog-next.hidden {
+  opacity: 0;
+}
+
 #game-canvas {
     display: none;
     width: 100vw;
