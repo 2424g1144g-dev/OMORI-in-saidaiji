@@ -130,10 +130,10 @@ const state = {
     autoDash: false,
     isDashPressed: false,
     player: {
-        gridX: 2,
+        gridX: 11,
         gridY: 4,
-        pixelX: 2 * TILE_SIZE,
-        pixelY: 4 * TILE_SIZE,
+        pixelX: 11 * TILE_SIZE,
+        pixelY: 18 * TILE_SIZE,
         facing: "down",
         animTimer: 0,
         animStep: 0,
