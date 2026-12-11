@@ -321,6 +321,17 @@ body {
     text-align: left;
     white-space: nowrap;
 }
+.dialog-next {
+    position: absolute;
+    right: 20px;
+    bottom: 14px;
+    font-size: 14px;
+    color: #ffffff;
+    animation: omori-blink 0.8s steps(2, start) infinite;
+}
+@keyframes omori-blink {
+    to { visibility: hidden; }
+}
 
 #game-canvas {
     display: none;
