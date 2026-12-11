@@ -67,6 +67,7 @@ function titleExecute(index) {
 document.addEventListener('keydown', (event) => {
     if (event.key === 'x' && flag == "option") {
         opCon.classList.remove("show");
+        flag = "title";
     }
 })
 

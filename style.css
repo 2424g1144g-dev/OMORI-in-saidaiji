@@ -183,6 +183,54 @@ body {
 .option-container.show {
     opacity: 1;
 }
+.omori-checkbox {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    cursor: pointer;
+    user-select: none;
+    font-family: "DotGothic16", "MS Gothic", monospace, sans-serif;
+    font-size: 16px;
+    font-weight: bold;
+    color: #000000;
+    background: #ffffff;
+    padding: 6px 12px;
+    border: 2px solid #000000;
+    box-shadow: 3px 3px 0px #000000; /* ドット絵風のパキッとした影 */
+}
+
+/* ブラウザ標準のチェックボックスを隠す */
+.omori-checkbox input[type="checkbox"] {
+    position: absolute;
+    opacity: 0;
+    width: 0;
+    height: 0;
+}
+
+/* カスタム四角枠 */
+.omori-box {
+    width: 20px;
+    height: 20px;
+    border: 2.5px solid #000000;
+    background: #ffffff;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+}
+
+/* チェックされた時の見た目（内側が黒く塗りつぶされる） */
+.omori-checkbox input[type="checkbox"]:checked + .omori-box::after {
+    content: "";
+    width: 10px;
+    height: 10px;
+    background: #000000; /* OMORIの赤にしたい場合は #ef4444 に変更 */
+}
+
+/* ホバー時に少し反転して選択感を出す */
+.omori-checkbox:hover {
+    background: #f1f5f9;
+}
 
 #fade {
     position: absolute;
