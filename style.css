@@ -280,6 +280,48 @@ body {
     right: 0;
 }
 
+.dialog-speaker {
+    position: absolute;
+    left: 200px;
+    top: 500px;;
+    width: 76.5px;
+    height: 59.5px;
+    background: black;
+    color: white;
+    border: 2px solid white;
+    box-shadow: 
+    0 0 0 3px #fff,
+    0 0 0 5px #000;
+    z-index: 400000;
+    font-family: "normal";
+    font-size: 24px;
+    align-content: center;
+}
+.dialog-box {
+    position: absolute;
+    background: black;
+    transform: translateX(-50%);
+    left: 50vw;
+    bottom: 16.5px;
+    width: 125vh;
+    height: 21.5vh;
+    z-index: 400000;
+    border: 2px solid white;
+    box-shadow: 
+    0 0 0 3px #fff,
+    0 0 0 5px #000;
+    opacity: 1;
+}
+.dialog-text {
+    position: absolute;
+    left: 25px;
+    bottom: 95px;
+    color: white;
+    font-size: 30px;
+    text-align: left;
+    white-space: nowrap;
+}
+
 #game-canvas {
     display: none;
     width: 100vw;
