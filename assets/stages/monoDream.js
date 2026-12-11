@@ -411,7 +411,7 @@ window.addEventListener("resize", () => {
 window.action = function() {
     if (state.isRunning) return; // 二重起動防止
     // キャンバスを表示状態にする
-    setAutoDash(true)
+    setAutoDash(true);
 
     // 保存されたオートダッシュ設定があれば復元
     try {
