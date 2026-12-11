@@ -40,6 +40,7 @@
             </div>
         </div>
     </div>
+    <img src="assets/images/placeholder.png">
     <div class="option-container">
         <label class="omori-checkbox">
             <input type="checkbox" onchange="window.setAutoDash(this.checked)">
@@ -54,6 +55,16 @@
     <div class="sidebar left"></div>
     <div class="sidebar right"></div>
     <canvas id="game-canvas"></canvas>
+
+    <div id="dialog" class="dialog hidden">
+        <div id="dialog-speaker" class="speaker hidden"></div>
+        <div class="dialog-box">
+            <p id="dialog-text" class="dialog-text"></p>
+            <span id="dialog-next" class="dialog-next hidden">▼</span>
+        </div>
+    </div>
+
+
     <script src="main.js"></script>
     <script src="assets/stages/monoDream.js"></script>
 </body>

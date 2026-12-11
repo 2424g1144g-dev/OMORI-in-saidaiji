@@ -30,6 +30,10 @@ const MONO_DREAM = [
 [0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],
 ];
 
+
+
+
+
 const ROWS = MONO_DREAM.length;
 const COLS = MONO_DREAM[0].length;
 const canvas = document.getElementById("game-canvas");
