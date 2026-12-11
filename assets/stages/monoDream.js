@@ -131,7 +131,7 @@ const state = {
     isDashPressed: false,
     player: {
         gridX: 11,
-        gridY: 4,
+        gridY: 18,
         pixelX: 11 * TILE_SIZE,
         pixelY: 18 * TILE_SIZE,
         facing: "down",
