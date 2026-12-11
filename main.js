@@ -33,9 +33,11 @@ function updateSelection(index) {
         }
     });
 }
+
+const opCon = document.querySelector(".option-container");
 function titleExecute(index) {
-    flag = "titleChoiced";
     if (index === 0) {
+        flag = "titleChoiced";
         const fade = document.getElementById("fade");
         const fadeWhite = document.getElementById("fadeWhite");
         const title = document.getElementById("title");
@@ -57,10 +59,16 @@ function titleExecute(index) {
     } else if (index === 1) {
         alert("つづけるを選択");
     } else if (index === 2) {
-        const opCon = document.querySelector(".option-container");
+        flag = "option";
         opCon.classList.add("show");
     }
 }
+
+document.addEventListener('keydown', (event) => {
+    if (event.key === 'x' && flag == "option") {
+        opCon.classList.remove("show");
+    }
+})
 
 let flag = "start";
 document.addEventListener('keydown', (event) => {
