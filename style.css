@@ -162,6 +162,8 @@ body {
 
 .option-container {
     position: absolute;
+    left: 50vw;
+    height: 50vh;
     width: 60vw;
     height: 80vh;
     transform: translate(-50%,-50%);
