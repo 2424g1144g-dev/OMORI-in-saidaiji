@@ -58,7 +58,7 @@ function titleExecute(index) {
         alert("つづけるを選択");
     } else if (index === 2) {
         const opCon = document.querySelector("option-container");
-        opCon.style.classList.add("show");
+        opCon.classList.add("show");
     }
 }
 
