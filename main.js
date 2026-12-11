@@ -57,7 +57,8 @@ function titleExecute(index) {
     } else if (index === 1) {
         alert("つづけるを選択");
     } else if (index === 2) {
-        alert("オプションを選択");
+        const opCon = document.querySelector("option-container");
+        opCon.style.classList.add("show");
     }
 }
 
