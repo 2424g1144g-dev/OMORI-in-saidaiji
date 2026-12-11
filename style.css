@@ -159,6 +159,23 @@ body {
     font-size: 24px;
     z-index: 300;
 }
+
+.option-container {
+    position: absolute;
+    width: 60vw;
+    height: 80vh;
+    transform: translate(-50%,-50%);
+    z-index: 90000;
+    border: 2px solid white;
+    text-align: center;
+    align-content: center;
+    background: black;
+    box-shadow: 
+    0 0 0 3px #fff,
+    0 0 0 5px #000;
+    color: white;
+}
+
 #fade {
     position: absolute;
     left: 0;
