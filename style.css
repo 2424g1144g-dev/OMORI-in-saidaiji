@@ -333,9 +333,13 @@ body {
     to { visibility: hidden; }
 }
 
+.dialog {
+    transition: transform 0.3s ease-out;
+    transform: scaleY(1.0);
+}
 .dialog.hidden,
 .dialog-next.hidden {
-  opacity: 0;
+  transform: scaleY(0);
 }
 
 #game-canvas {
