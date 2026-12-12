@@ -315,7 +315,7 @@ body {
     0 0 0 5px #000;
     opacity: 1;
 }
-.dialog-box.hidden {
+.dialog.hidden .dialog-box {
     transform: scaleY(0);
 }
 .text {
