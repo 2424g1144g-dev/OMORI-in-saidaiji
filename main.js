@@ -57,7 +57,8 @@ function titleExecute(index) {
             },2000)
         }, 1500);
         setTimeout(() => {
-            useDialog("dialogue");
+            const dia = document.getElementById("dialog");
+            useDialog("dialog");
             DIALOGUE.init(dia, DIALOGUE.data);
             DIALOGUE.start(DIALOGUE_LINES.opening);
         },5000)
