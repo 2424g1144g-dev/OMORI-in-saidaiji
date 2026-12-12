@@ -296,11 +296,11 @@ body {
     font-family: "normal";
     font-size: 24px;
     align-content: center;
-    transform: translateX(-100%);
+    transform: translateX(0);
     transition: transform 0.3s ease-out;
 }
-.dialog.hidden .dialog-box {
-    transform: translateX(0);
+.dialog.hidden .name {
+    transform: translateX(-300px);
 }
 .dialog-box {
     position: absolute;
