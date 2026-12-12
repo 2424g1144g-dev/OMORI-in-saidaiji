@@ -280,7 +280,7 @@ body {
     right: 0;
 }
 
-.dialog-speaker {
+.name {
     position: absolute;
     left: 200px;
     top: 500px;;
@@ -312,7 +312,7 @@ body {
     0 0 0 5px #000;
     opacity: 1;
 }
-.dialog-text {
+.text {
     position: absolute;
     left: 25px;
     bottom: 95px;
@@ -334,7 +334,6 @@ body {
 }
 
 .dialog.hidden,
-.speaker.hidden,
 .dialog-next.hidden {
   opacity: 0;
 }

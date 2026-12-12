@@ -31,9 +31,6 @@ const MONO_DREAM = [
 ];
 
 
-
-
-
 const ROWS = MONO_DREAM.length;
 const COLS = MONO_DREAM[0].length;
 const canvas = document.getElementById("game-canvas");
@@ -430,41 +427,4 @@ window.action = function() {
     state.isRunning = true;
     lastTime = performance.now();
     state.animationId = requestAnimationFrame(loop);
-}
-
-
-
-
-const dialogEl = document.getElementById("dialog");
-const speakerEl = document.getElementById("dialog-speaker");
-const textEl = document.getElementById("dialog-text");
-const nextEl = document.getElementById("dialog-next");
-// HTMLの表示を更新する関数
-function syncDialogUI() {
-    if (!state.activeDialog) {
-        dialogEl.classList.add("hidden");
-        return;
-    }
-
-    const ev = state.activeDialog;
-    dialogEl.classList.remove("hidden");
-
-    // 話者名の表示切り替え
-    if (ev.speaker) {
-        speakerEl.textContent = ev.speaker;
-        speakerEl.classList.remove("hidden");
-    } else {
-        speakerEl.classList.add("hidden");
-    }
-
-    // タイプライターの現在文字数までを表示
-    const fullText = ev.lines[state.dialogLineIndex];
-    textEl.textContent = fullText.slice(0, state.dialogCharIndex);
-
-    // 全文表示が終わったら「▼」を表示
-    if (state.dialogCharIndex >= fullText.length) {
-        nextEl.classList.remove("hidden");
-    } else {
-        nextEl.classList.add("hidden");
-    }
 }
