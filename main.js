@@ -56,6 +56,11 @@ function titleExecute(index) {
                 fadeWhite.style.opacity = 0;
             },2000)
         }, 1500);
+        setTimeout(() => {
+            useDialog("dialogue");
+            DIALOGUE.init(dia, DIALOGUE.data);
+            DIALOGUE.start(DIALOGUE_LINES.opening);
+        },5000)
     } else if (index === 1) {
         alert("つづけるを選択");
     } else if (index === 2) {
