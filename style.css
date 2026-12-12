@@ -292,7 +292,7 @@ body {
     box-shadow: 
     0 0 0 3px #fff,
     0 0 0 5px #000;
-    z-index: 400000;
+    z-index: 4000;
     font-family: "normal";
     font-size: 24px;
     align-content: center;
@@ -313,7 +313,7 @@ body {
     bottom: 16.5px;
     width: 125vh;
     height: 21.5vh;
-    z-index: 400000;
+    z-index: 4000;
     border: 2px solid white;
     box-shadow: 
     0 0 0 3px #fff,
