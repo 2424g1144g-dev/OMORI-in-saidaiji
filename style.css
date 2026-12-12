@@ -296,6 +296,11 @@ body {
     font-family: "normal";
     font-size: 24px;
     align-content: center;
+    transform: translateX(-100%);
+    transition: transform 0.3s ease-out;
+}
+.dialog.hidden .dialog-box {
+    transform: translateX(0);
 }
 .dialog-box {
     position: absolute;
@@ -316,7 +321,7 @@ body {
     opacity: 1;
 }
 .dialog.hidden .dialog-box {
-    transform: scaleY(0);
+    transform: translateX(-50%) scaleY(0);
 }
 .text {
     position: absolute;
