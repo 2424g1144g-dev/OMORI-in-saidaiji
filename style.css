@@ -300,7 +300,10 @@ body {
 .dialog-box {
     position: absolute;
     background: black;
-    transform: translateX(-50%);
+    transform: translateX(-50%) scaleY(1.0);
+    transform-origin: center;
+    transition: transform 0.3s ease-out;
+    transform-origin: center;
     left: 50vw;
     bottom: 16.5px;
     width: 125vh;
@@ -311,6 +314,9 @@ body {
     0 0 0 3px #fff,
     0 0 0 5px #000;
     opacity: 1;
+}
+.dialog-box.hidden {
+    transform: scaleY(0);
 }
 .text {
     position: absolute;
@@ -331,15 +337,6 @@ body {
 }
 @keyframes omori-blink {
     to { visibility: hidden; }
-}
-
-.dialog {
-    transition: transform 0.3s ease-out;
-    transform: scaleY(1.0);
-}
-.dialog.hidden,
-.dialog-next.hidden {
-  transform: scaleY(0);
 }
 
 #game-canvas {
