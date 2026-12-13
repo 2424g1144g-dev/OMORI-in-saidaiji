@@ -82,7 +82,7 @@ window.DIALOGUE = {
     const line = d.lines[this.lineIndex];
     if (!line) {
       this.isTyping = false;
-      this.els.enter.style.opacity = 0.5;
+      this.els.enter.style.opacity = 1;
       return;
     }
 
