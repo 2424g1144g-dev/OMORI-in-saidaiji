@@ -359,7 +359,9 @@ body {
     0 0 0 3px #fff,
     0 0 0 5px #000;
     z-index: 4000;
-    overflow: hidden
+    overflow: hidden;
+    transition: transform 0.3s ease-out;
+    transform: scaleY(1.0);
 }
 #speaker-img {
     position: absolute;
@@ -370,7 +372,7 @@ body {
     z-index: 4000;
 }
 .dialog.hidden #speaker-img-container {
-    opacity: 0;
+    transform: scaleY(0);
 }
 
 #game-canvas {
