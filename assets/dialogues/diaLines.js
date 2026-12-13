@@ -5,6 +5,7 @@ DIALOGUE_LINES.opening = [
     { name: " ", lines: [{segments: [{text: " "}], event: [{type: "flag", id: "wait"},{type: "diaToggle"},{type: "face", dir: "left"},{ type: "camera", gridX: 6, gridY: 18, duration: 1.5, nextOnEnd: false }], autoNext: true, dialogueAutoNext: true, wait: 2500}]},
     { name: " ", lines: [{segments: [{text: " "}], event: [{type: "face", dir: "up"},{type: "camera", gridX: 11, gridY: 13, duration: 1.5, nextOnEnd: false}], autoNext: true, dialogueAutoNext: true, wait: 2500}]},
     { name: " ", lines: [{segments: [{text: " "}], event: [{type: "face", dir: "right"},{type: "camera", gridX: 16, gridY: 18, duration: 1.5, nextOnEnd: false}], autoNext: true, dialogueAutoNext: true, wait: 2500}]},
-    { name: "塚越", lines: [{segments: [{text: "俺は確か...化学室で次の実験のための蒸留水を作っていたはずや...！！"}]}]},
+    { name: " ", lines: [{segments: [{text: " "}], event: [{type: "face", dir: "down"},{type: "camera", target: "player", duration: 1.5, nextOnEnd: false }], autoNext: true, dialogueAutoNext: true, wait: 1500}]},
+    { name: "塚越", lines: [{segments: [{text: "俺は確か...化学室で次の実験のための蒸留水を作っていたはずや...！！"}], event: [{type: "diaToggle"},{type: "flag", id: "dialog"}]}]},
     { name: "塚越", lines: [{segments: [{text: "なのになんでこんなとこにおるんや！？　わっけわからんわぁ..."}]}]}
 ]
