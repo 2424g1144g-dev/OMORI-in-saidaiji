@@ -158,8 +158,7 @@ window.DIALOGUE = {
 
 document.addEventListener("keydown", e => {
     if (flag !== "dialog") return;
-    if (e.key !== "Enter" || e.repeat) return;
-    if (!textEnter) return;
+    if (e.key !== "z" || e.repeat) return;
   
     //playSE("dialoguePass");
     DIALOGUE.next();
