@@ -157,7 +157,7 @@ window.DIALOGUE = {
 };
 
 document.addEventListener("keydown", e => {
-    if (!textEnter) return;
+    if (flag !== "dialog") return;
     if (e.key !== "Enter" || e.repeat) return;
     if (!textEnter) return;
   
