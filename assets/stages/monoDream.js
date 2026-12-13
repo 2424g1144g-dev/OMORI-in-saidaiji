@@ -144,7 +144,115 @@ const state = {
     },
     camera: { x: 0, y: 0 },
     heldDirections: [],
+    scriptedMove: null,
+    cameraPan: null,
 };
+
+// ==========================================
+// ★ 外部（diaEvents.js）から呼び出す演出用API
+// ==========================================
+window.GAME_ACTIONS = {
+    // 1. 指定した方向に向ける ("up" | "down" | "left" | "right")
+    face(dir) {
+        if (["up", "down", "left", "right"].includes(dir)) {
+            state.player.facing = dir;
+        }
+    },
+
+    // 2. 指定したマス座標 (targetX, targetY) まで歩かせる
+    walkTo(targetX, targetY, options = {}) {
+        const speed = options.speed ?? state.player.walkSpeed;
+        const onComplete = options.onComplete ?? null;
+
+        // 現在のマスから目標マスまでの最短ルート（BFS）を自動計算（壁を避けて歩く）
+        const path = findPath(state.player.gridX, state.player.gridY, targetX, targetY);
+        if (path.length === 0) {
+            if (onComplete) onComplete();
+            return;
+        }
+
+        state.heldDirections = [];
+        state.scriptedMove = { path, speed, onComplete };
+    },
+
+    // 3. カメラを duration 秒かけて指定座標へ動かす
+    // target: { gridX, gridY } または { x, y } または "player"
+    moveCamera(target, duration = 1.0, onComplete = null) {
+        let tx, ty;
+        let followPlayer = false;
+
+        if (target === "player") {
+            tx = state.player.pixelX + TILE_SIZE / 2 - window.innerWidth / 2;
+            ty = state.player.pixelY + TILE_SIZE / 2 - window.innerHeight / 2;
+            followPlayer = true;
+        } else if (typeof target.gridX === "number" && typeof target.gridY === "number") {
+            tx = target.gridX * TILE_SIZE + TILE_SIZE / 2 - window.innerWidth / 2;
+            ty = target.gridY * TILE_SIZE + TILE_SIZE / 2 - window.innerHeight / 2;
+        } else {
+            tx = target.x ?? state.camera.x;
+            ty = target.y ?? state.camera.y;
+        }
+
+        if (duration <= 0) {
+            state.camera.x = Math.round(tx);
+            state.camera.y = Math.round(ty);
+            state.cameraPan = null;
+            if (onComplete) onComplete();
+            return;
+        }
+
+        state.cameraPan = {
+            startX: state.camera.x,
+            startY: state.camera.y,
+            targetX: tx,
+            targetY: ty,
+            duration,
+            elapsed: 0,
+            followPlayer,
+            onComplete,
+        };
+    }
+};
+
+// 最短経路探索（通路に沿って目的地まで歩くため）
+function findPath(startX, startY, goalX, goalY) {
+    if (startX === goalX && startY === goalY) return [];
+    if (goalX < 0 || goalX >= COLS || goalY < 0 || goalY >= ROWS) return [];
+    if (!isWalkable(MONO_DREAM[goalY][goalX])) return [];
+
+    const queue = [{ x: startX, y: startY, path: [] }];
+    const visited = new Set([`${startX},${startY}`]);
+    const dirs = [
+        { dx: 0, dy: -1 },
+        { dx: 0, dy: 1 },
+        { dx: -1, dy: 0 },
+        { dx: 1, dy: 0 },
+    ];
+
+    while (queue.length > 0) {
+        const cur = queue.shift();
+        for (const d of dirs) {
+            const nx = cur.x + d.dx;
+            const ny = cur.y + d.dy;
+            const key = `${nx},${ny}`;
+            if (nx < 0 || nx >= COLS || ny < 0 || ny >= ROWS) continue;
+            if (visited.has(key) || !isWalkable(MONO_DREAM[ny][nx])) continue;
+
+            const nextPath = [...cur.path, { x: nx, y: ny }];
+            if (nx === goalX && ny === goalY) return nextPath;
+
+            visited.add(key);
+            queue.push({ x: nx, y: ny, path: nextPath });
+        }
+    }
+    return [];
+}
+
+
+
+
+
+
 
 // ★ オートダッシュ設定とShiftキー状態から現在のダッシュ状態を判定
 // autoDashがOFFのとき: Shift押下でダッシュ
@@ -222,61 +330,111 @@ function tryMove(dx, dy, facing) {
 
 function update(dt) {
     const p = state.player;
+    const dashing = isCurrentlyDashing();
+
+    // 速度決定（イベント移動中は指定速度、通常時は歩き/ダッシュ速度）
+    const currentSpeed = state.scriptedMove
+        ? state.scriptedMove.speed
+        : (dashing ? p.dashSpeed : p.walkSpeed);
+
     const targetX = p.gridX * TILE_SIZE;
     const targetY = p.gridY * TILE_SIZE;
-
     const dx = targetX - p.pixelX;
     const dy = targetY - p.pixelY;
     const dist = Math.hypot(dx, dy);
 
-    const dashing = isCurrentlyDashing();
-    // ★ Shiftキーが押されていればダッシュ速度、そうでなければ歩き速度
-    const currentSpeed = dashing ? p.dashSpeed : p.walkSpeed;
-
     if (dist > 0) {
-      p.isMoving = true;
-      const step = currentSpeed * dt;
+        p.isMoving = true;
+        const step = currentSpeed * dt;
 
-      if (dist <= step) {
-        p.pixelX = targetX;
-        p.pixelY = targetY;
-      } else {
-        p.pixelX += (dx / dist) * step;
-        p.pixelY += (dy / dist) * step;
-      }
+        if (dist <= step) {
+            p.pixelX = targetX;
+            p.pixelY = targetY;
+        } else {
+            p.pixelX += (dx / dist) * step;
+            p.pixelY += (dy / dist) * step;
+        }
     }
 
+    // マスに到着したときの次の移動判定
     if (p.pixelX === p.gridX * TILE_SIZE && p.pixelY === p.gridY * TILE_SIZE) {
-      if (state.heldDirections.length > 0) {
-        const dir = state.heldDirections[state.heldDirections.length - 1];
-        let moved = false;
-        if (dir === "up") moved = tryMove(0, -1, "up");
-        else if (dir === "down") moved = tryMove(0, 1, "down");
-        else if (dir === "left") moved = tryMove(-1, 0, "left");
-        else if (dir === "right") moved = tryMove(1, 0, "right");
+        if (state.scriptedMove) {
+            // ★ イベント移動中：ルート配列から次の1マスを取り出して進む
+            if (state.scriptedMove.path.length > 0) {
+                const nextStep = state.scriptedMove.path.shift();
+                const stepDx = nextStep.x - p.gridX;
+                const stepDy = nextStep.y - p.gridY;
+                if (stepDy < 0) p.facing = "up";
+                else if (stepDy > 0) p.facing = "down";
+                else if (stepDx < 0) p.facing = "left";
+                else if (stepDx > 0) p.facing = "right";
 
-        p.isMoving = moved;
-      } else {
-        p.isMoving = false;
-      }
+                p.gridX = nextStep.x;
+                p.gridY = nextStep.y;
+                p.isMoving = true;
+            } else {
+                // 目的地に到着！
+                const done = state.scriptedMove.onComplete;
+                state.scriptedMove = null;
+                p.isMoving = false;
+                if (done) done();
+            }
+        } else if (flag === "searching" && state.heldDirections.length > 0) {
+            // 通常探索中（flag === "searching" の時のみ操作受付）
+            const dir = state.heldDirections[state.heldDirections.length - 1];
+            let moved = false;
+            if (dir === "up") moved = tryMove(0, -1, "up");
+            else if (dir === "down") moved = tryMove(0, 1, "down");
+            else if (dir === "left") moved = tryMove(-1, 0, "left");
+            else if (dir === "right") moved = tryMove(1, 0, "right");
+
+            p.isMoving = moved;
+        } else {
+            p.isMoving = false;
+        }
     }
 
-    // ★ ダッシュ中は足踏みアニメーションも速くする（0.14秒 → 0.08秒）
-    const animInterval = dashing ? 0.08 : 0.14;
-
+    // 足踏みアニメーション
+    const animInterval = (!state.scriptedMove && dashing) ? 0.08 : 0.14;
     if (p.isMoving) {
-      p.animTimer += dt;
-      if (p.animTimer >= animInterval) {
-        p.animTimer = 0;
-        p.animStep = (p.animStep + 1) % 4;
-      }
+        p.animTimer += dt;
+        if (p.animTimer >= animInterval) {
+            p.animTimer = 0;
+            p.animStep = (p.animStep + 1) % 4;
+        }
     } else {
-      p.animStep = 0;
-      p.animTimer = 0;
+        p.animStep = 0;
+        p.animTimer = 0;
     }
 
-    state.camera.x = Math.round(p.pixelX + TILE_SIZE / 2 - window.innerWidth / 2);
-    state.camera.y = Math.round(p.pixelY + TILE_SIZE / 2 - window.innerHeight / 2);
+    // ★ カメラ更新（カメラ演出中は滑らかに補間、通常時はプレイヤー追従）
+    if (state.cameraPan) {
+        const pan = state.cameraPan;
+        pan.elapsed += dt;
+        const t = Math.min(1, pan.elapsed / pan.duration);
+        // イージング（加減速をつけて自然に動かす）
+        const ease = t < 0.5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2;
+
+        // "player" に戻す演出の場合はリアルタイムにプレイヤー位置を追う
+        const goalX = pan.followPlayer
+            ? p.pixelX + TILE_SIZE / 2 - window.innerWidth / 2
+            : pan.targetX;
+        const goalY = pan.followPlayer
+            ? p.pixelY + TILE_SIZE / 2 - window.innerHeight / 2
+            : pan.targetY;
+
+        state.camera.x = Math.round(pan.startX + (goalX - pan.startX) * ease);
+        state.camera.y = Math.round(pan.startY + (goalY - pan.startY) * ease);
+
+        if (t >= 1) {
+            const done = pan.onComplete;
+            if (pan.followPlayer) state.cameraPan = null; // 追従モードに復帰
+            if (done) done();
+        }
+    } else {
+        state.camera.x = Math.round(p.pixelX + TILE_SIZE / 2 - window.innerWidth / 2);
+        state.camera.y = Math.round(p.pixelY + TILE_SIZE / 2 - window.innerHeight / 2);
+    }
 }
 
 // 塗りつぶし処理を追加（隙間防止の0.6px重ね描き）
