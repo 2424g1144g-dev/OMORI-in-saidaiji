@@ -385,6 +385,7 @@ function removeDirection(dir) {
 }
 
 function keyToDir(key) {
+    if (flag !== "searching") return;
     if (key === "ArrowUp" || key === "w" || key === "W") return "up";
     if (key === "ArrowDown" || key === "s" || key === "S") return "down";
     if (key === "ArrowLeft" || key === "a" || key === "A") return "left";
