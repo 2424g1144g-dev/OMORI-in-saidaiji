@@ -338,13 +338,14 @@ body {
     bottom: 14px;
     font-size: 14px;
     color: #ffffff;
-    animation: omori-blink 0.8s steps(2, start) infinite;
+    animation: omori-blink 0.8s ease-out infinite alternate;
 }
 #enterKey {
     position: absolute;
+    width: 50px;
 }
 @keyframes omori-blink {
-    to { visibility: hidden; }
+    to { transform: translateX(10px); }
 }
 
 #game-canvas {
