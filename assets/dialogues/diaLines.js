@@ -3,7 +3,7 @@ window.DIALOGUE_LINES = window.DIALOGUE_LINES || {};
 DIALOGUE_LINES.opening = [
     { name: "塚越", lines: [{segments: [{text: "うーん................................................."}], event: [{type: "diaToggle"},{type: "flag", id: "dialog"}]}]},
     { name: " ", lines: [{segments: [{text: " "}], event: [{type: "flag", id: "wait"},{type: "diaToggle"},{type: "face", dir: "left"},{ type: "camera", gridX: 6, gridY: 18, duration: 1.5, nextOnEnd: false }], autoNext: true, dialogueAutoNext: true, wait: 2500}]},
-    { name: " ", lines: [{segments: [{text: " "}], event: [{type: "face", dir: "top"},{type: "camera", gridX: 11, grid: 13, duration: 1.5, nextOnEnd: false}], autoNext: true, dialogueAutoNext: true, wait: 2500}]},
+    { name: " ", lines: [{segments: [{text: " "}], event: [{type: "face", dir: "up"},{type: "camera", gridX: 11, grid: 13, duration: 1.5, nextOnEnd: false}], autoNext: true, dialogueAutoNext: true, wait: 2500}]},
     { name: "塚越", lines: [{segments: [{text: "俺は確か...化学室で次の実験のための蒸留水を作っていたはずや...！！"}]}]},
     { name: "塚越", lines: [{segments: [{text: "なのになんでこんなとこにおるんや！？　わっけわからんわぁ..."}]}]}
 ]
