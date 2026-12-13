@@ -340,6 +340,9 @@ body {
     color: #ffffff;
     animation: omori-blink 0.8s steps(2, start) infinite;
 }
+#enterKey {
+    position: absolute;
+}
 @keyframes omori-blink {
     to { visibility: hidden; }
 }
