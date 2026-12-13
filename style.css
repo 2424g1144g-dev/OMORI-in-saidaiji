@@ -370,7 +370,7 @@ body {
     z-index: 4000;
 }
 .dialog.hidden #speaker-img-container {
-    opacity: 1;
+    opacity: 0;
 }
 
 #game-canvas {
