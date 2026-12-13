@@ -33,7 +33,8 @@ window.DIALOGUE = {
         this.els = {
             name: root.querySelector(".name"),
             text: root.querySelector(".text"),
-            enter: root.querySelector("#enterKey")
+            enter: root.querySelector("#enterKey"),
+            img: root.querySelector("#speaker-img")
         };
     },
 
@@ -56,6 +57,9 @@ window.DIALOGUE = {
     if (!d) return;
     const previous = this.dialogueIndex > 0 ? this.data[this.dialogueIndex - 1] : null;
     const previousName = previous ? previous.name : "";
+
+    this.els.img.src = `assets/characters/${d.img}.png`;
+
     this.els.name.innerText = d.name;
     this.els.text.innerHTML = "";
     this.lineIndex = 0;
