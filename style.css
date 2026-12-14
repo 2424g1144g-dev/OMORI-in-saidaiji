@@ -302,6 +302,9 @@ body {
 .dialog.hidden .name {
     transform: translateX(-300px);
 }
+.name.prehidden {
+    transform: translateX(-300px);
+}
 .dialog-box {
     position: absolute;
     background: black;
@@ -372,6 +375,9 @@ body {
     z-index: 4000;
 }
 .dialog.hidden #speaker-img-container {
+    transform: scaleY(0);
+}
+#speaker-img-container.prehidden {
     transform: scaleY(0);
 }
 

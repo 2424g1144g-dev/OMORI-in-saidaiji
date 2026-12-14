@@ -57,12 +57,17 @@ window.DIALOGUE = {
     if (!d) return;
     const previous = this.dialogueIndex > 0 ? this.data[this.dialogueIndex - 1] : null;
     const previousName = previous ? previous.name : "";
+    const speaker = document.getElementById("speaker-img-container");
 
-    if (d.img !== "none") {this.els.img.src = `assets/characters/${d.img}.png`;}
+    if (d.img !== "none") {
+        this.els.img.src = `assets/characters/${d.img}.png`;
+        speaker.classList.remove("prehidden");
+        this.els.name.classList.remove("prehidden");
+
+    }
     else {
-        const speaker = document.getElementById("speaker-img-container");
-        speaker.style.opacity = 0;
-        this.els.name.style.opacity = 0;
+        speaker.classList.add("prehidden");
+        this.els.name.classList.add("prehidden");
     }
 
     this.els.name.innerText = d.name;
