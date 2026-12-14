@@ -96,3 +96,50 @@ document.addEventListener('keydown', (event) => {
 })
 
 updateSelection(0); //初期表示
+
+
+
+
+//メニュー
+let menuIndex = 0;
+const menuEl = doocument.getElementById("omori-menu");
+const menuItems = Array.from(document.querySelectorAll(".menu-item"));
+function updateMenuCursor() {
+    menuItems.forEach((item, i) => {
+        item.classList.toggle("is-selected", i === menuIndex);
+    });
+}
+window.addEventListener("keydown", (e) => {
+    // 探索中に X または Escape でメニューを開く
+    if (flag === "searching" && (e.key === "x" || e.key === "X" || e.key === "Escape")) {
+        e.preventDefault();
+        flag = "menu";
+        state.heldDirections = [];
+        menuEl.style.display = "block";
+        updateMenuCursor();
+        return;
+    }
+
+    // メニュー操作中
+    if (flag === "menu") {
+        if (e.key === "x" || e.key === "X" || e.key === "Escape") {
+            e.preventDefault();
+            menuEl.style.display = "none";
+            flag = "searching";
+        } else if (e.key === "ArrowRight" || e.key === "d" || e.key === "D") {
+            e.preventDefault();
+            menuIndex = (menuIndex + 1) % menuItems.length;
+            updateMenuCursor();
+        } else if (e.key === "ArrowLeft" || e.key === "a" || e.key === "A") {
+            e.preventDefault();
+            menuIndex = (menuIndex - 1 + menuItems.length) % menuItems.length;
+            updateMenuCursor();
+        } else if (e.key === "Enter" || e.key === "z" || e.key === "Z") {
+            e.preventDefault();
+            // 選択中のメニューを決定したときの処理（例: オプションなら設定画面を開く）
+            if (menuIndex === 4) {
+                console.log("オプションを開く");
+            }
+        }
+    }
+});
