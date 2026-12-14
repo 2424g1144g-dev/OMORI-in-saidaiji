@@ -102,7 +102,7 @@ updateSelection(0); //初期表示
 
 //メニュー
 let menuIndex = 0;
-const menuEl = doocument.getElementById("omori-menu");
+const menuEl = document.getElementById("omori-menu");
 const menuItems = Array.from(document.querySelectorAll(".menu-item"));
 function updateMenuCursor() {
     menuItems.forEach((item, i) => {
