@@ -428,7 +428,7 @@ body {
     z-index: 300;
 }
 
-.pointer-icon {
+.pointer-icon-menu {
     width: 48px;          /* アイコン用の幅を常に確保（ガタつき防止） */
     margin-right: 8px;    /* ボタンとの間の余白 */
     opacity: 1;
