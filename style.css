@@ -329,7 +329,8 @@ body {
 .text {
     position: absolute;
     left: 25px;
-    bottom: 95px;
+    top: -20px;
+    line-height: 40px;
     color: white;
     font-size: 30px;
     text-align: left;
