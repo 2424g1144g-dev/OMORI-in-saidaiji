@@ -9,5 +9,7 @@ DIALOGUE_LINES.opening = [
     { name: "塚越", img: "mitsuhiro/mitsuhiro_surprised", lines: [{segments: [{text: "は！？どこやここ！？"}], event: [{type: "diaToggle"},{type: "flag", id: "dialog"}]}]},
     { name: "塚越", img: "mitsuhiro/mitsuhiro_surprised", lines: [{segments: [{text: "俺は確か...化学室で明日の授業のために蒸留水を作っとったはずやろ！？"}]}]},
     { name: "塚越", img: "mitsuhiro/mitsuhiro_surprised", lines: [{segments: [{text: "なのになんでこんなとこにおるんや！？　わっけわからんわぁ..."}]}]},
-    { name: "塚越", img: "none",lines: [{segments: [{text: " "}]}]}
+    { name: "塚越", img: "none",lines: [{segments: [{text: "仕方ねぇか...ここを出る出口があるかもしれんし..."}], event: [{type: "face", dir: "up"}]},
+                                        {segments: [{text: "くっそ...進んでみるしかないか..."}]}]},
+    { name: "塚越", img: "none", lines: [{segments: [{text: " "}], event: [{type: "diaToggle"},{type: "flag", id: "searching"}]}]}
 ]
