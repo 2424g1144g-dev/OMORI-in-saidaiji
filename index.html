@@ -67,26 +67,30 @@
         </div>
     </div>
 
-    <div class="menu-item-container">
-        <div class="menu-item">
-            <img class="pointer-icon-menu" src="assets/images/finger-pointer.png"> <!--指差し-->
-            <div class="menu-content">？？？</div>
-        </div>
-        <div class="menu-item">
-            <img class="pointer-icon-menu" src="assets/images/finger-pointer.png"> <!--指差し-->
-            <div class="menu-content">装備</div>
-        </div>
-        <div class="menu-item">
-            <img class="pointer-icon-menu" src="assets/images/finger-pointer.png"> <!--指差し-->
-            <div class="menu-content">ポケット</div>
-        </div>
-        <div class="menu-item">
-            <img class="pointer-icon-menu" src="assets/images/finger-pointer.png"> <!--指差し-->
-            <div class="menu-content">スキル</div>
-        </div>
-        <div class="menu-item">
-            <img class="pointer-icon-menu" src="assets/images/finger-pointer.png"> <!--指差し-->
-            <div class="menu-content">オプション</div>
+    <div class="menu-bar-wrapper" id="omori-menu" style="display: none;">
+        <!-- 上の1本繋がったメニューバー -->
+        <div class="menu-bar">
+            <div class="menu-item is-selected" data-index="0">
+                <img class="pointer-icon-menu" src="assets/images/finger-pointer.png" alt="">
+                <span class="menu-label">？？？</span>
+            </div>
+            <div class="menu-item" data-index="1">
+                <img class="pointer-icon-menu" src="assets/images/finger-pointer.png" alt="">
+                <span class="menu-label">装備</span>
+            </div>
+            <!-- 選べない項目（グレー表示）にしたい場合は is-disabled をつける -->
+            <div class="menu-item is-disabled" data-index="2">
+                <img class="pointer-icon-menu" src="assets/images/finger-pointer.png" alt="">
+                <span class="menu-label">ポケット</span>
+            </div>
+            <div class="menu-item" data-index="3">
+                <img class="pointer-icon-menu" src="assets/images/finger-pointer.png" alt="">
+                <span class="menu-label">スキル</span>
+            </div>
+            <div class="menu-item" data-index="4">
+                <img class="pointer-icon-menu" src="assets/images/finger-pointer.png" alt="">
+                <span class="menu-label">オプション</span>
+            </div>
         </div>
     </div>
 

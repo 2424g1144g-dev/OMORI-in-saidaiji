@@ -394,47 +394,61 @@ body {
 
 
 
-.menu-item-container {
-    position: absolute;
+.menu-bar-wrapper {
+    position: fixed;
     top: 20px;
-    left: 50vw;
+    left: 50%;
     transform: translateX(-50%);
-    display: grid;
-    grid-template-columns: repeat(4, 1fr); /* 同じ幅で4列に分割 */
-    gap: 16px;                             /* 選択肢同士の隙間 */
+    width: min(920px, 92vw);
     z-index: 5000;
-    opacity: 1;
-    pointer-events: none;
+    user-select: none;
 }
+
+/* ★ 1本の繋がった黒いメニューバー */
+.menu-bar {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    align-items: center;
+    height: 74px;
+    background: #000000;
+    border: 2px solid #ffffff;
+    box-shadow:
+        0 0 0 3px #000000,
+        0 0 0 5px #ffffff,
+        0 0 0 7px #000000;
+    padding: 0 16px;
+}
+
 .menu-item {
     display: flex;
     align-items: center;
-}
-.menu-content {
-    flex: 1;              /* アイコン以外の残りの横幅いっぱいに広がる */
-    width: max-content;
-    padding-right: 20px;
-    padding-left: 20px;
-    height: 73.5px;
-    border: 2px solid white;
-    text-align: center;
-    align-content: center;
-    background: black;
-    box-shadow: 
-    0 0 0 3px #fff,
-    0 0 0 5px #000;
-    color: white;
-    font-size: 24px;
-    z-index: 300;
+    justify-content: center;
+    gap: 8px;
+    color: #ffffff;
+    font-size: 28px;
+    white-space: nowrap;
 }
 
+/* 選択不可（画像内の「ポケット」のようなグレー文字） */
+.menu-item.is-disabled {
+    color: #64748b;
+}
+
+/* ★ 指差しアイコンは普段は透明にしてスペースだけ確保（ガタつき防止） */
 .pointer-icon-menu {
-    width: 48px;          /* アイコン用の幅を常に確保（ガタつき防止） */
-    margin-right: 8px;    /* ボタンとの間の余白 */
-    opacity: 1;
-    z-index: 5200;
+    width: 42px;
+    opacity: 0;
+    pointer-events: none;
     animation: pointer-move 0.5s ease-out alternate-reverse infinite;
-  }
-.choice-item.is-selected .pointer-icon {
+}
+
+/* ★ 選択中の項目（is-selected）だけ指差しアイコンを表示！ */
+.menu-item.is-selected .pointer-icon-menu {
     opacity: 1;
 }
+
+@keyframes pointer-move {
+    from { transform: translateX(0); }
+    to   { transform: translateX(-6px); }
+}
+
