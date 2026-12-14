@@ -58,7 +58,12 @@ window.DIALOGUE = {
     const previous = this.dialogueIndex > 0 ? this.data[this.dialogueIndex - 1] : null;
     const previousName = previous ? previous.name : "";
 
-    this.els.img.src = `assets/characters/${d.img}.png`;
+    if (d.img !== "none") {this.els.img.src = `assets/characters/${d.img}.png`;}
+    else {
+        const speaker = document.getElementById("speaker-img-container");
+        speaker.style.opacity = 0;
+        this.els.name.style.opacity = 0;
+    }
 
     this.els.name.innerText = d.name;
     this.els.text.innerHTML = "";
