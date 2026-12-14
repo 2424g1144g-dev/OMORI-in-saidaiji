@@ -396,7 +396,7 @@ body {
 
 .menu-item-container {
     position: absolute;
-    top: 50px;
+    top: 20px;
     left: 50vw;
     transform: translateX(-50%);
     display: grid;
@@ -415,7 +415,7 @@ body {
     width: max-content;
     padding-right: 20px;
     padding-left: 20px;
-    height: 30px;
+    height: 73.5px;
     border: 2px solid white;
     text-align: center;
     align-content: center;
