@@ -389,3 +389,41 @@ body {
     touch-action: none;
     z-index: 1000;
 }
+
+
+
+
+
+.menu-item-container {
+    position: absolute;
+    top: 50px;
+    left: 50vw;
+    transform: translateX(-50%);
+    display: grid;
+    grid-template-columns: repeat(4, 1fr); /* 同じ幅で4列に分割 */
+    gap: 16px;                             /* 選択肢同士の隙間 */
+    z-index: 5000;
+    opacity: 1;
+    pointer-events: none;
+}
+.menu-item {
+    display: flex;
+    align-items: center;
+}
+.menu-content {
+    flex: 1;              /* アイコン以外の残りの横幅いっぱいに広がる */
+    width: max-content;
+    padding-right: 20px;
+    padding-left: 20px;
+    height: 30px;
+    border: 2px solid white;
+    text-align: center;
+    align-content: center;
+    background: black;
+    box-shadow: 
+    0 0 0 3px #fff,
+    0 0 0 5px #000;
+    color: white;
+    font-size: 24px;
+    z-index: 300;
+}
