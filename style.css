@@ -399,7 +399,7 @@ body {
     top: 20px;
     left: 50%;
     transform: translateX(-50%);
-    width: min(920px, 92vw);
+    width: min(990px, 92vw);
     z-index: 5000;
     user-select: none;
 }
@@ -409,23 +409,21 @@ body {
     display: grid;
     grid-template-columns: repeat(5, 1fr);
     align-items: center;
-    height: 74px;
+    height: 73.5px;
     background: #000000;
     border: 2px solid #ffffff;
-    box-shadow:
-        0 0 0 3px #000000,
-        0 0 0 5px #ffffff,
-        0 0 0 7px #000000;
-    padding: 0 16px;
+    box-shadow: 
+    0 0 0 3px #fff,
+    0 0 0 5px #000;
 }
 
 .menu-item {
     display: flex;
     align-items: center;
     justify-content: center;
-    gap: 8px;
+    margin-left: -50px;
     color: #ffffff;
-    font-size: 28px;
+    font-size: 30px;
     white-space: nowrap;
 }
 
