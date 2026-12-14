@@ -389,6 +389,9 @@ body {
     touch-action: none;
     z-index: 1000;
 }
+#game-canvas.menu {
+    filter: blur(3px);
+}
 
 
 

@@ -117,6 +117,7 @@ window.addEventListener("keydown", (e) => {
         state.heldDirections = [];
         menuEl.style.display = "block";
         updateMenuCursor();
+        canvas.classList.add("menu");
         return;
     }
 
