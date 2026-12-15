@@ -538,13 +538,12 @@ body {
     font-size: 28px;
     font-weight: bold;
 }
-
 .mp-container {
     position: absolute;
     display: flex;
     align-items: center;
     gap: 8px;
-    top: 78px;
+    top: 128px;
     left: 10px;
 }
 .mp-icon {
@@ -568,15 +567,13 @@ body {
 .mp-fill {
     width: 100%;
     height: 100%;
-    background: #FF2904;
+    background: #0099B2;
 }
 .mp-text {
     position: absolute;
     right: 5px;
-    top: 4px;
+    top: 0;
     color: white;
     font-size: 28px;
     font-weight: bold;
 }
-
-
