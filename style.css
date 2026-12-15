@@ -501,8 +501,7 @@ body {
 }
 .hp-container {
     position: absolute;
-    display: grid;
-    grid-template-columns: repeat(2, 1fr);
+    display: inline-block;
 }
 .hp-icon {
     color: #ff4d6d;
