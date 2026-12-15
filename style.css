@@ -453,3 +453,13 @@ body {
     to   { transform: translateX(-6px); }
 }
 
+.status-BG {
+    display: flex;
+    flex-direction: column;
+    left: 10vw;
+    bottom: 0;
+    width: 15vw;
+    height: 30vh;
+    z-index: 5000;
+}
+
