@@ -463,7 +463,7 @@ body {
     border: 3px solid black;
     width: 18vw;
     height: 21.8vh;
-    z-index: 5000;
+    z-index: 50000;
 }
 .status-name {
     position: absolute;
@@ -491,6 +491,12 @@ body {
     height: 30px;
     background: purple;
 }
-.level { 
+.level {
+    position: absolute;
+    background: transparent;
+    color: white;
+    font-size: 28px;
+    line-height: 25px;
+    padding-left: 15px;
 }
 
