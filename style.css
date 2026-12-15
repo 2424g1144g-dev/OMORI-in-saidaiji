@@ -455,13 +455,20 @@ body {
 
 .status-BG {
     display: flex;
+    position: absolute;
     flex-direction: column;
-    left: 10vw;
+    left: 13.5vw;
     bottom: 0;
     background: #EFEFED;
-    border: 2px solid black;
-    width: 15vw;
-    height: 30vh;
+    border: 3px solid black;
+    width: 18vw;
+    height: 22vh;
     z-index: 5000;
+}
+.status-name {
+    position: absolute;
+    padding-left: 5px;
+    padding-top: 5px;
+    width: 18vw;
 }
 
