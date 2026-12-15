@@ -518,10 +518,10 @@ body {
     font-size: 27px;
 }
 .hp-bar {
-    width: 190px;
+    width: 185px;
     height: 25px;
     background: black;
-    border-radius: 10px;
+    border-radius: 12px;
     border: 2px solid black;
     overflow: hidden;
 }
@@ -531,8 +531,12 @@ body {
     background: #FF2904;
 }
 .hp-text {
+    position: absolute;
+    right: 5px;
+    top: 4px;
     color: white;
     font-size: 28px;
+    font-weight: bold;
 }
 
 
