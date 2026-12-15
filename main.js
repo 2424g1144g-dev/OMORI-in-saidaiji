@@ -104,6 +104,7 @@ updateSelection(0); //初期表示
 let menuIndex = 0;
 const menuEl = document.getElementById("omori-menu");
 const menuItems = Array.from(document.querySelectorAll(".menu-item"));
+const statusEl = document.querySelector(".status-container")
 function updateMenuCursor() {
     menuItems.forEach((item, i) => {
         item.classList.toggle("is-selected", i === menuIndex);
@@ -116,6 +117,7 @@ window.addEventListener("keydown", (e) => {
         flag = "menu";
         state.heldDirections = [];
         menuEl.style.display = "block";
+        statusEl.classList.remove("hidden");
         updateMenuCursor();
         canvas.classList.add("menu");
         return;
@@ -126,6 +128,7 @@ window.addEventListener("keydown", (e) => {
         if (e.key === "x" || e.key === "X" || e.key === "Escape") {
             e.preventDefault();
             menuEl.style.display = "none";
+            statusEl.classList.add("hidden");
             canvas.classList.remove("menu");
             flag = "searching";
         } else if (e.key === "ArrowRight" || e.key === "d" || e.key === "D") {
