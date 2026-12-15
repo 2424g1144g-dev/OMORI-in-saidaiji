@@ -501,9 +501,11 @@ body {
 }
 .hp-container {
     position: absolute;
-    display: inline-block;
-    top: 100px;
-    left: 5px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    top: 78px;
+    left: 10px;
 }
 .hp-icon {
     color: #ff4d6d;
@@ -512,6 +514,15 @@ body {
     drop-shadow(-1px 0 0 #000) 
     drop-shadow(0 1px 0 #000) 
     drop-shadow(0 -1px 0 #000);
+    font-family: sans-serif, "Segoe UI Symbol", "Apple Color Emoji";
+    font-size: 27px;
 }
+.hp-bar {
+    width: 190px;
+    height: 25px;
+    background: black;
+    border-radius: 10px;
+}
+
 
 
