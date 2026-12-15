@@ -479,6 +479,18 @@ body {
 }
 .status-levelbar {
     position: absolute;
-    
+    left: 0;
+    top: 5.7vh;
+    width: 18vw;
+    height: 3.6vh;
+    background: black;
+    overflow: hidden;
+}
+.level-contain {
+    width:30px;
+    height: 30px;
+    background: purple;
+}
+.level { 
 }
 
