@@ -457,18 +457,28 @@ body {
     display: flex;
     position: absolute;
     flex-direction: column;
-    left: 13.5vw;
+    left: 13.4vw;
     bottom: 0;
     background: #EFEFED;
     border: 3px solid black;
     width: 18vw;
-    height: 22vh;
+    height: 21.8vh;
     z-index: 5000;
 }
 .status-name {
     position: absolute;
-    padding-left: 5px;
-    padding-top: 5px;
-    width: 18vw;
+    left: 5px;
+    top: 4px;
+    padding-left: 10px;
+    width: 16.4vw;
+    height: 4.2vh;
+    border: 1px solid #554e4e;
+    text-align: left;
+    font-size: 28px;
+    line-height: 30px;
+}
+.status-levelbar {
+    position: absolute;
+    
 }
 
