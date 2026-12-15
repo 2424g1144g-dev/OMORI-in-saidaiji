@@ -502,6 +502,8 @@ body {
 .hp-container {
     position: absolute;
     display: inline-block;
+    top: 100px;
+    left: 5px;
 }
 .hp-icon {
     color: #ff4d6d;
