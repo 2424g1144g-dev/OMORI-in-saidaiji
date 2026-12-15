@@ -548,7 +548,7 @@ body {
     left: 10px;
 }
 .mp-icon {
-    color: #FF2904;
+    color: #0099B2;
     filter: 
     drop-shadow(1px 0 0 #000) 
     drop-shadow(-1px 0 0 #000) 
@@ -557,7 +557,7 @@ body {
     font-family: sans-serif, "Segoe UI Symbol", "Apple Color Emoji";
     font-size: 27px;
 }
-.hp-bar {
+.mp-bar {
     width: 185px;
     height: 25px;
     background: black;
@@ -565,12 +565,12 @@ body {
     border: 2px solid black;
     overflow: hidden;
 }
-.hp-fill {
+.mp-fill {
     width: 100%;
     height: 100%;
     background: #FF2904;
 }
-.hp-text {
+.mp-text {
     position: absolute;
     right: 5px;
     top: 4px;
