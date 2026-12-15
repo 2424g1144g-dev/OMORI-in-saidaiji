@@ -126,6 +126,7 @@ window.addEventListener("keydown", (e) => {
         if (e.key === "x" || e.key === "X" || e.key === "Escape") {
             e.preventDefault();
             menuEl.style.display = "none";
+            canvas.classList.remove("menu");
             flag = "searching";
         } else if (e.key === "ArrowRight" || e.key === "d" || e.key === "D") {
             e.preventDefault();
