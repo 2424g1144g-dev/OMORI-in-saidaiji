@@ -41,4 +41,4 @@ function stateUpdate() {
     tMp.textContent = CHARACTERS.tsukagoe.mp;
     tMax.textContent = CHARACTERS.tsukagoe.maxMp;
 }
-stateUpdate():
+stateUpdate();
