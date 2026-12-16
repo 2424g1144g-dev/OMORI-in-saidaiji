@@ -335,6 +335,9 @@ body {
     font-size: 30px;
     text-align: left;
 }
+.yellow {
+    color: yellow;
+}
 .dialog-next {
     position: absolute;
     right: 20px;
