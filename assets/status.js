@@ -39,6 +39,6 @@ function stateUpdate() {
     const tMp = document.getElementById("tsukagoe-mp");
     const tMaxMp = document.getElementById("tsukagoe-MaxMp");
     tMp.textContent = CHARACTERS.tsukagoe.mp;
-    tMax.textContent = CHARACTERS.tsukagoe.maxMp;
+    tMaxMp.textContent = CHARACTERS.tsukagoe.maxMp;
 }
 stateUpdate();
