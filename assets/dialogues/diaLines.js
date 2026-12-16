@@ -30,3 +30,12 @@ DIALOGUE_LINES.letter01 = [
     { name: "塚越", img: "mitsuhiro/mitsuhiro_calm", lines: [{segments: [{text: "でも何か...何か引っかかるんよなぁ..."}]}]},
     { name: "塚越", img: "none", lines: [{segments: [{text: " "}], event: [{type: "diaToggle"},{type: "flag", id: "searching"}]}]}
 ]
+DIALOGUE_LINES.letter02 = [
+    { name: " ", img: "none", lines: [{segments: [{text: "手紙が落ちている。"}], event: [{type: "diaToggle"},{type: "flag", id: "dialog"}]}]},
+    { name: " ", img: "none", lines: [{segments: [{text: "報告書：　隘ｿ螟ｧ蟇ｺ高校で発生したデスゲーム事件概要"}]}]},
+    { name: " ", img: "none", lines: [{segments: [{text: "2028年3月28日未明、複数の高校職員が校門付近で倒れているのが発見された。"}]}]},
+    { name: " ", img: "none", lines: [{segments: [{text: "いずれも軽症で目立った外傷は無いがひどい錯乱状態であり、"}]},
+                                      {segments: [{text: "「俺は退職させられたんだ」といった供述をしている。"}]}]},
+    { name: " ", img: "none", lines: [{segments: [{text: "警察は集団洗脳の線で捜査を進めている。"}]}]},
+    { name: "塚越", img: "none", lines: [{segments: [{text: " "}], event: [{type: "diaToggle"},{type: "flag", id: "searching"}]}]}
+]
