@@ -22,6 +22,6 @@ DIALOGUE_LINES.letter01 = [
     { name: " ", img: "none", lines: [{segments: [{text: "□□にとって'アレ'の存在はとても大切なものでした。"}]},
                                       {segments: [{text: "しかし、それに思いを馳せる前に舞台が崩壊してしまったのです。"}]}]},
     { name: " ", img: "none", lines: [{segments: [{text: "授業をする時間も、部活で喝を入れる時間も、職員室で仕事をする時間も、"}]}]},
-    { name: " ", img: "none", lines: [{segments: [{text: "全てはイオンの如く溶けてなくなってしまったのです。"}]}]}
+    { name: " ", img: "none", lines: [{segments: [{text: "全てはイオンの如く溶けてなくなってしまったのです。"}]}]},
     { name: " ", img: "none", lines: [{segments: [{text: "手紙は破られていてこれ以上読めそうにない..."}]}]}
 ]
