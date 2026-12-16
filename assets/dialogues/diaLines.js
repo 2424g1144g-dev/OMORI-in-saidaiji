@@ -23,7 +23,7 @@ DIALOGUE_LINES.letter01 = [
                                       {segments: [{text: "しかし、それに思いを馳せる前に舞台が崩壊してしまったのです。"}]}]},
     { name: " ", img: "none", lines: [{segments: [{text: "授業をする時間も、部活で喝を入れる時間も、職員室で仕事をする時間も、"}]}]},
     { name: " ", img: "none", lines: [{segments: [{text: "全てはイオンの如く溶けてなくなってしまったのです。"}]}]},
-    { name: " ", img: "none", lines: [{segments: [{text: "手紙は破られていてこれ以上読めそうにない..."}]}]}
+    { name: " ", img: "none", lines: [{segments: [{text: "手紙は破られていてこれ以上読めそうにない..."}]}]},
     { name: "塚越", img: "mitshuhiro/mitsuhiro_calm", lines: [{segments: [{text: "なんじゃあこりゃ？"}]},
                                                               {segments: [{text: "どっかの化学教員が退職した話か？"}]}]},
     { name: "塚越", img: "mitsuhiro/mitsuhiro_calm", lines: [{segments: [{text: "一瞬俺の話かと思ったんやけど...俺は化学教員続けとるしな..."}]}]},
