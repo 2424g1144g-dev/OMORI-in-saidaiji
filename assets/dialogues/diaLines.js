@@ -24,4 +24,9 @@ DIALOGUE_LINES.letter01 = [
     { name: " ", img: "none", lines: [{segments: [{text: "授業をする時間も、部活で喝を入れる時間も、職員室で仕事をする時間も、"}]}]},
     { name: " ", img: "none", lines: [{segments: [{text: "全てはイオンの如く溶けてなくなってしまったのです。"}]}]},
     { name: " ", img: "none", lines: [{segments: [{text: "手紙は破られていてこれ以上読めそうにない..."}]}]}
+    { name: "塚越", img: "mitshuhiro/mitsuhiro_calm", lines: [{segments: [{text: "なんじゃあこりゃ？"}]},
+                                                              {segments: [{text: "どっかの化学教員が退職した話か？"}]}]},
+    { name: "塚越", img: "mitsuhiro/mitsuhiro_calm", lines: [{segments: [{text: "一瞬俺の話かと思ったんやけど...俺は化学教員続けとるしな..."}]}]},
+    { name: "塚越", img: "mitsuhiro/mitsuhiro_calm", lines: [{segments: [{text: "でも何か...何か引っかかるんよなぁ..."}]}]},
+    { name: "塚越", img: "none", lines: [{segments: [{text: " "}], event: [{type: "diaToggle"},{type: "flag", id: "searching"}]}]}
 ]
