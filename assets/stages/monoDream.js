@@ -31,6 +31,24 @@ const MONO_DREAM = [
 ];
 
 
+const MAP_OBJECTS = [
+    {
+        id: "letter_01",
+        type: "letter",          // 描画タイプ（"letter" = 白い手紙）
+        x: 12,                   // マス座標 X
+        y: 16,                   // マス座標 Y
+        dialogueKey: "letter01", // 調べたときに再生する diaLines.js のキー
+    },
+    {
+        id: "letter_02",
+        type: "letter",
+        x: 47,
+        y: 2,
+        dialogueKey: "letter02",
+    }
+];
+
+
 const ROWS = MONO_DREAM.length;
 const COLS = MONO_DREAM[0].length;
 const canvas = document.getElementById("game-canvas");
@@ -315,18 +333,44 @@ function resizeCanvas() {
     ctx.imageSmoothingEnabled = false;
 }
 
+// 指定座標にオブジェクトがあるか検索
+function getObjectAt(x, y) {
+    return MAP_OBJECTS.find(obj => obj.x === x && obj.y === y) || null;
+}
+
+// 通行可能かどうかの判定（床タイルであり、かつオブジェクトが置かれていないこと）
+function isWalkable(tile, x, y) {
+    if (tile !== T.floor) return false;
+    if (getObjectAt(x, y)) return false; // ★ オブジェクトがあるマスは通行不可にする
+    return true;
+}
+
+// ★ tryMove 内の isWalkable 呼び出しも x, y を渡すように変更
 function tryMove(dx, dy, facing) {
     state.player.facing = facing;
     const nx = state.player.gridX + dx;
     const ny = state.player.gridY + dy;
 
     if (nx < 0 || nx >= COLS || ny < 0 || ny >= ROWS) return false;
-    if (!isWalkable(MONO_DREAM[ny][nx])) return false;
+    if (!isWalkable(MONO_DREAM[ny][nx], nx, ny)) return false;
 
     state.player.gridX = nx;
     state.player.gridY = ny;
     return true;
-  }
+}
+
+// プレイヤーが「今向いている正面1マス」の座標を取得
+function getFacingTile() {
+    const p = state.player;
+    const dirOffsets = {
+        down:  { dx: 0, dy: 1 },
+        up:    { dx: 0, dy: -1 },
+        left:  { dx: -1, dy: 0 },
+        right: { dx: 1, dy: 0 },
+    };
+    const off = dirOffsets[p.facing] || { dx: 0, dy: 0 };
+    return { x: p.gridX + off.dx, y: p.gridY + off.dy };
+}
 
 function update(dt) {
     const p = state.player;
@@ -501,6 +545,43 @@ function drawPlayer(camX, camY) {
     ctx.restore();
 }
 
+function drawMapObjects(camX, camY) {
+    // フワッと軽く浮遊するアニメーション用
+    const bob = Math.sin(performance.now() / 250) * 2;
+
+    for (const obj of MAP_OBJECTS) {
+        const sx = obj.x * TILE_SIZE - camX;
+        const sy = obj.y * TILE_SIZE - camY;
+
+        // 画面外ならスキップ
+        if (sx < -TILE_SIZE || sx > window.innerWidth || sy < -TILE_SIZE || sy > window.innerHeight) {
+            continue;
+        }
+
+        if (obj.type === "letter") {
+            const w = 24;
+            const h = 16;
+            const lx = Math.round(sx + (TILE_SIZE - w) / 2);
+            const ly = Math.round(sy + (TILE_SIZE - h) / 2 + bob);
+
+            ctx.save();
+            // 白い封筒
+            ctx.fillStyle = "#ffffff";
+            ctx.fillRect(lx, ly, w, h);
+
+            // 封筒の折り目（黒線）
+            ctx.strokeStyle = "#000000";
+            ctx.lineWidth = 1.5;
+            ctx.beginPath();
+            ctx.moveTo(lx + 1, ly + 1);
+            ctx.lineTo(lx + w / 2, ly + h * 0.55);
+            ctx.lineTo(lx + w - 1, ly + 1);
+            ctx.stroke();
+            ctx.restore();
+        }
+    }
+}
+
 function render() {
     const viewW = window.innerWidth;
     const viewH = window.innerHeight;
@@ -527,6 +608,7 @@ function render() {
             }
         }
     }
+    drawMapObjects(camX, camY); // ★ 床の上・プレイヤーの前に描画
     drawPlayer(camX, camY);
 }
 
