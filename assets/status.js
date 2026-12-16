@@ -34,3 +34,11 @@ window.PARTY = {
     charms: [],               // 持っているアクセサリー一覧
     items: [],                // 消費アイテム（実験用ゼリー、蒸留水など）
 };
+
+function stateUpdate() {
+    const tMp = document.getElementById("tsukagoe-mp");
+    const tMaxMp = document.getElementById("tsukagoe-MaxMp");
+    tMp.textContent = CHARACTERS.tsukagoe.mp;
+    tMax.textContent = CHARACTERS.tsukagoe.maxMp;
+}
+stateUpdate():
