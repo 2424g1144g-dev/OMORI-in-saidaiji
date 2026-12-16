@@ -1,0 +1,36 @@
+window.CHARACTERS = {
+    tsukagoe: {
+        id: "tsukagoe",
+        name: "塚越",
+        title: "化学教員",
+        level: 1,
+        exp: 0,
+        nextExp: 15,
+        hp: 33,
+        maxHp: 33,
+        mp: 20,
+        maxMp: 20,
+        emotion: "neutral",
+        baseStats: {
+            atk: 5,
+            def: 3,
+            spd: 2,
+            luck: 1,
+        },
+        equip: {
+            weapon: null, // 例: { id: "glass_rod", name: "ガラス棒", atk: 4, ... }
+            charm: null,
+        },
+        learnedSkills: ["喝をいれる"],
+        equippedSkills: ["喝をいれる"],
+    }
+}
+
+// パーティ全体の共有データ（所持金・持ち物・現在のパーティメンバー順）
+window.PARTY = {
+    members: ["tsukagoshi"], // 先頭が操作キャラ
+    money: 0,                 // 所持金（夢の世界の通貨）
+    weapons: [],              // 持っている武器一覧
+    charms: [],               // 持っているアクセサリー一覧
+    items: [],                // 消費アイテム（実験用ゼリー、蒸留水など）
+};
