@@ -174,6 +174,8 @@ document.addEventListener("keydown", e => {
     if (flag !== "dialog") return;
     if (e.key !== "z" || e.repeat) return;
   
+    e.preventDefault();
+    e.stopImmediatePropagation();
     //playSE("dialoguePass");
     DIALOGUE.next();
 });
