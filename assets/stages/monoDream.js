@@ -45,8 +45,21 @@ const MAP_OBJECTS = [
         x: 47,
         y: 2,
         dialogueKey: "letter02",
+    },
+    {
+        id: "weapon_glass_rod",
+        type: "sparkle",             // ★ キラキラ光るドロップアイテム表示
+        x: 14,
+        y: 18,
+        dialogueKey: "get_glass_rod",
     }
 ];
+window.GAME_ACTIONS.removeObject = function(id) {
+    const index = MAP_OBJECTS.findIndex(obj => obj.id === id);
+    if (index !== -1) {
+        MAP_OBJECTS.splice(index, 1);
+    }
+};
 
 
 const ROWS = MONO_DREAM.length;
@@ -577,6 +590,29 @@ function drawMapObjects(camX, camY) {
             ctx.lineTo(lx + w / 2, ly + h * 0.55);
             ctx.lineTo(lx + w - 1, ly + 1);
             ctx.stroke();
+            ctx.restore();
+        }
+        if (obj.type === "sparkle") {
+            // 周期的にサイズが伸縮する白い十字の輝き（OMORIのアイテム光風）
+            const pulse = 0.7 + 0.3 * Math.sin(performance.now() / 180);
+            const cx = Math.round(sx + TILE_SIZE / 2);
+            const cy = Math.round(sy + TILE_SIZE / 2);
+            const rLong = 11 * pulse;
+            const rShort = 3 * pulse;
+
+            ctx.save();
+            ctx.fillStyle = "#ffffff";
+            ctx.beginPath();
+            ctx.moveTo(cx, cy - rLong);
+            ctx.lineTo(cx + rShort, cy - rShort);
+            ctx.lineTo(cx + rLong, cy);
+            ctx.lineTo(cx + rShort, cy + rShort);
+            ctx.lineTo(cx, cy + rLong);
+            ctx.lineTo(cx - rShort, cy + rShort);
+            ctx.lineTo(cx - rLong, cy);
+            ctx.lineTo(cx - rShort, cy - rShort);
+            ctx.closePath();
+            ctx.fill();
             ctx.restore();
         }
     }
