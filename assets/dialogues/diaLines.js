@@ -30,6 +30,7 @@ DIALOGUE_LINES.letter01 = [
     { name: "塚越", img: "mitsuhiro/mitsuhiro_calm", lines: [{segments: [{text: "でも何か...何か引っかかるんよなぁ..."}]}]},
     { name: "塚越", img: "none", lines: [{segments: [{text: " "}], event: [{type: "diaToggle"},{type: "flag", id: "searching"}]}]}
 ]
+
 DIALOGUE_LINES.letter02 = [
     { name: " ", img: "none", lines: [{segments: [{text: "手紙が落ちている。"}], event: [{type: "diaToggle"},{type: "flag", id: "dialog"}]}]},
     { name: " ", img: "none", lines: [{segments: [{text: "報告書：　隘ｿ螟ｧ蟇ｺ高校で発生したデスゲーム事件概要"}]}]},
@@ -38,4 +39,8 @@ DIALOGUE_LINES.letter02 = [
                                       {segments: [{text: "「俺は退職させられたんだ」といった供述をしている。"}]}]},
     { name: " ", img: "none", lines: [{segments: [{text: "警察は集団洗脳の線で捜査を進めている。"}]}]},
     { name: "塚越", img: "none", lines: [{segments: [{text: " "}], event: [{type: "diaToggle"},{type: "flag", id: "searching"}]}]}
+]
+
+DIALOGUE_LINES.glass_rod = [
+    { name: "  ", img: "none", lines: [{segments: [{text: "ガラス棒　を手に入れた！"}], event: [{type: "diaToggle"},{type: "flag", id: "dialog"}]}]},
 ]
