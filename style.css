@@ -334,7 +334,6 @@ body {
     color: white;
     font-size: 30px;
     text-align: left;
-    white-space: nowrap;
 }
 .dialog-next {
     position: absolute;
