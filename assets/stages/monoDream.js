@@ -36,7 +36,7 @@ const MAP_OBJECTS = [
         id: "letter_01",
         type: "letter",          // 描画タイプ（"letter" = 白い手紙）
         x: 12,                   // マス座標 X
-        y: 16,                   // マス座標 Y
+        y: 12,                   // マス座標 Y
         dialogueKey: "letter01", // 調べたときに再生する diaLines.js のキー
     },
     {
