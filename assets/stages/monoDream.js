@@ -49,8 +49,8 @@ const MAP_OBJECTS = [
     {
         id: "weapon_glass_rod",
         type: "sparkle",             // ★ キラキラ光るドロップアイテム表示
-        x: 14,
-        y: 18,
+        x: 16,
+        y: 5,
         dialogueKey: "get_glass_rod",
     }
 ];
