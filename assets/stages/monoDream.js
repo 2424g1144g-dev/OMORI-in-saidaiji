@@ -54,12 +54,6 @@ const MAP_OBJECTS = [
         dialogueKey: "get_glass_rod",
     }
 ];
-window.GAME_ACTIONS.removeObject = function(id) {
-    const index = MAP_OBJECTS.findIndex(obj => obj.id === id);
-    if (index !== -1) {
-        MAP_OBJECTS.splice(index, 1);
-    }
-};
 
 
 const ROWS = MONO_DREAM.length;
@@ -242,6 +236,13 @@ window.GAME_ACTIONS = {
             followPlayer,
             onComplete,
         };
+    },
+
+    removeObject(id) {
+        const index = MAP_OBJECTS.findIndex(obj => obj.id === id);
+        if (index !== -1) {
+            MAP_OBJECTS.splice(index, 1);
+        }
     }
 };
 
