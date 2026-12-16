@@ -633,6 +633,36 @@ function keyToDir(key) {
     return null;
 }
 
+window.addEventListener("keydown", (e) => {
+    if (!state.isRunning) return;
+
+    state.isShiftPressed = e.shiftKey;
+
+    // ★ 探索中に Z または Enter を押したら、向いている方向の1マス先を調べる
+    if (flag === "searching" && (e.key === "z" || e.key === "Z" || e.key === "Enter") && !e.repeat) {
+        // 移動アニメーションの途中（マスとマスの間）では誤爆しないようにする
+        if (state.player.pixelX === state.player.gridX * TILE_SIZE &&
+            state.player.pixelY === state.player.gridY * TILE_SIZE) {
+            
+            const front = getFacingTile();
+            const targetObj = getObjectAt(front.x, front.y);
+
+            if (targetObj && targetObj.dialogueKey) {
+                e.preventDefault();
+                state.heldDirections = []; // 押しっぱなしの移動キーをリセット
+                playDialogue(targetObj.dialogueKey);
+                return;
+            }
+        }
+    }
+
+    const dir = keyToDir(e.key);
+    if (dir) {
+        e.preventDefault();
+        addDirection(dir);
+    }
+});
+
 window.addEventListener("resize", () => {
     if (state.isRunning) resizeCanvas();
     });

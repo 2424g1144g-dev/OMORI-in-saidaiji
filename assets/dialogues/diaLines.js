@@ -12,4 +12,10 @@ DIALOGUE_LINES.opening = [
     { name: "塚越", img: "none",lines: [{segments: [{text: "仕方ねぇか...ここを出る出口があるかもしれんし..."}], event: [{type: "face", dir: "up"}]},
                                         {segments: [{text: "くっそ...進んでみるしかないか..."}]}]},
     { name: "塚越", img: "none", lines: [{segments: [{text: " "}], event: [{type: "diaToggle"},{type: "flag", id: "searching"}]}]}
+];
+
+DIALOGUE_LINES.letter01 = [
+    { name: " ", img: "none", lines: [{segments: [{text: "手紙が落ちている。"}], event: [{type: "diaToggle"},{type: "flag", id: "dialog"}]}]},
+    { name: " ", img: "none", lines: [{segments: [{text: "昔々、あるところに□□という一人の科学教員がおりました。"}]},
+                                      {segments: [{text: "彼はサッカー部の顧問もしており、下半身だけが筋肉質であった。"}]}]}
 ]
