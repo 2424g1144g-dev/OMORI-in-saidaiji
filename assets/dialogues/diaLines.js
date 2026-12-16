@@ -42,5 +42,5 @@ DIALOGUE_LINES.letter02 = [
 ]
 
 DIALOGUE_LINES.glass_rod = [
-    { name: "  ", img: "none", lines: [{segments: [{text: "ガラス棒", color: "yellow"},{text: "を手に入れた！"}], event: [{type: "diaToggle"},{type: "flag", id: "dialog"}]}]},
+    { name: "  ", img: "none", lines: [{segments: [{text: "ガラス棒", class: "yellow"},{text: "を手に入れた！"}], event: [{type: "diaToggle"},{type: "flag", id: "dialog"}]}]},
 ]
