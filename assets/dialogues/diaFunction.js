@@ -172,7 +172,7 @@ window.DIALOGUE = {
 
 document.addEventListener("keydown", e => {
     if (flag !== "dialog") return;
-    if (e.key !== "z" || e.key !== "Enter" || e.repeat) return;
+    if (e.key !== "z" && e.key !== "Enter" || e.repeat) return;
   
     e.preventDefault();
     e.stopImmediatePropagation();
