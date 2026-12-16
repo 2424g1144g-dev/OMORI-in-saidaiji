@@ -16,6 +16,8 @@ DIALOGUE_LINES.opening = [
 
 DIALOGUE_LINES.letter01 = [
     { name: " ", img: "none", lines: [{segments: [{text: "手紙が落ちている。"}], event: [{type: "diaToggle"},{type: "flag", id: "dialog"}]}]},
-    { name: " ", img: "none", lines: [{segments: [{text: "昔々、あるところに□□という一人の科学教員がおりました。"}]},
-                                      {segments: [{text: "彼はサッカー部の顧問もしており、下半身だけが筋肉質であった。"}]}]}
+    { name: " ", img: "none", lines: [{segments: [{text: "昔々、ある高校に□□という一人の化学教員がおりました。"}]},
+                                      {segments: [{text: "彼はサッカー部の顧問でもあり、非常に忙しい日々を過ごしておりました。"}]}]},
+    { name: " ", img: "none", lines: [{segments: [{text: "しかし、彼は諸事情により教員の道を退く事になりました。"}]}]},
+    { name: " ", img: "none", lines: [{segments: [{text: "手紙は破られていてこれ以上読めそうにない..."}]}]}
 ]
