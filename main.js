@@ -90,7 +90,7 @@ document.addEventListener('keydown', (event) => {
     }
 });
 document.addEventListener('keydown', (event) => {
-    if (event.key === 'z' && flag == "title") {
+    if (event.key === 'z' || event.key === "Enter" && flag == "title") {
         titleExecute(titleCurrentIndex)
     }
 })
