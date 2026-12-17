@@ -37,7 +37,7 @@ window.PARTY = {
 
 function stateUpdate() {
     const tMp = document.getElementById("tsukagoe-mp");
-    const tMaxMp = document.getElementById("tsukagoe-MaxMp");
+    const tMaxMp = document.getElementById("tsukagoe-maxMp");
     tMp.textContent = CHARACTERS.tsukagoe.mp;
     tMaxMp.textContent = CHARACTERS.tsukagoe.maxMp;
 }
