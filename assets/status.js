@@ -36,6 +36,10 @@ window.PARTY = {
 };
 
 function stateUpdate() {
+    const tHp = document.getElementById("tsukagoe-hp");
+    const tMaxHp = document.getElementById("tsukagoe-maxHp");
+    tHp.textContent = CHARACTERS.tsukagoe.hp;
+    tMaxHp.textContent = CHARACTERS.tsukagoe.maxHp;
     const tMp = document.getElementById("tsukagoe-mp");
     const tMaxMp = document.getElementById("tsukagoe-maxMp");
     tMp.textContent = CHARACTERS.tsukagoe.mp;
