@@ -21,8 +21,8 @@ window.CHARACTERS = {
             weapon: null, // 例: { id: "glass_rod", name: "ガラス棒", atk: 4, ... }
             charm: null,
         },
-        learnedSkills: ["喝をいれる"],
-        equippedSkills: ["喝をいれる"],
+        learnedSkills: ["ガード", "喝をいれる"],
+        equippedSkills: ["ガード", "喝をいれる", null, null],
     }
 }
 
@@ -36,6 +36,7 @@ window.PARTY = {
 };
 
 function stateUpdate() {
+    //tsukagoeのステータスを更新
     const tHp = document.getElementById("tsukagoe-hp");
     const tMaxHp = document.getElementById("tsukagoe-maxHp");
     tHp.textContent = CHARACTERS.tsukagoe.hp;

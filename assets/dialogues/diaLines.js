@@ -11,7 +11,7 @@ DIALOGUE_LINES.opening = [
     { name: "塚越", img: "mitsuhiro/mitsuhiro_surprised", lines: [{segments: [{text: "なのになんでこんなとこにおるんや！？　わっけわからんわぁ..."}]}]},
     { name: "塚越", img: "none",lines: [{segments: [{text: "仕方ねぇか...ここを出る出口があるかもしれんし..."}], event: [{type: "face", dir: "up"}]},
                                         {segments: [{text: "くっそ...進んでみるしかないか..."}]}]},
-    { name: "塚越", img: "none", lines: [{segments: [{text: " "}], event: [{type: "diaToggle"},{type: "flag", id: "searching"}]}]}
+    { name: " ", img: "none", lines: [{segments: [{text: " "}], event: [{type: "diaToggle"},{type: "flag", id: "searching"}]}]}
 ];
 
 DIALOGUE_LINES.letter01 = [
@@ -28,7 +28,7 @@ DIALOGUE_LINES.letter01 = [
                                                               {segments: [{text: "どっかの化学教員が退職した話か？"}]}]},
     { name: "塚越", img: "mitsuhiro/mitsuhiro_calm", lines: [{segments: [{text: "一瞬俺の話かと思ったんやけど...俺は化学教員続けとるしな..."}]}]},
     { name: "塚越", img: "mitsuhiro/mitsuhiro_calm", lines: [{segments: [{text: "でも何か...何か引っかかるんよなぁ..."}]}]},
-    { name: "塚越", img: "none", lines: [{segments: [{text: " "}], event: [{type: "diaToggle"},{type: "flag", id: "searching"}]}]}
+    { name: " ", img: "none", lines: [{segments: [{text: " "}], event: [{type: "diaToggle"},{type: "flag", id: "searching"}]}]}
 ]
 
 DIALOGUE_LINES.letter02 = [
@@ -38,9 +38,13 @@ DIALOGUE_LINES.letter02 = [
     { name: " ", img: "none", lines: [{segments: [{text: "いずれも軽症で目立った外傷は無いがひどい錯乱状態であり、"}]},
                                       {segments: [{text: "「俺は退職させられたんだ」といった供述をしている。"}]}]},
     { name: " ", img: "none", lines: [{segments: [{text: "警察は集団洗脳の線で捜査を進めている。"}]}]},
-    { name: "塚越", img: "none", lines: [{segments: [{text: " "}], event: [{type: "diaToggle"},{type: "flag", id: "searching"}]}]}
+    { name: " ", img: "none", lines: [{segments: [{text: " "}], event: [{type: "diaToggle"},{type: "flag", id: "searching"}]}]}
 ]
 
 DIALOGUE_LINES.glass_rod = [
     { name: "  ", img: "none", lines: [{segments: [{text: "ガラス棒", class: "yellow"},{text: "を手に入れた！"}], event: [{type: "diaToggle"},{type: "flag", id: "dialog"}]}]},
+    { name: "塚越", img: "none" lines: [{segments: [{text: "塚越はガラス棒を装備した。"}]}]},
+    { name: "塚越", img: "mitsuhiro/mitsuhiro_calm", lines: [{segments: [{text: "なんでこんなところに化学室のガラス棒があるんや？"}]}]},
+    { name: "塚越", img: "mitsuhiro/mitsuhiro_calm", lines: [{segments: [{text: "そもそもここはいったい...なんやんや...？"}]}]},
+    { name: " ", img: "none", lines: [{segments: [{text: " "}], event: [{type: "diaToggle"},{type: "shake"}]}]}
 ]

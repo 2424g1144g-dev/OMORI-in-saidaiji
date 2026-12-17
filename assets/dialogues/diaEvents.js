@@ -38,5 +38,12 @@ window.DIALOGUE_EVENTS = {
                 DIALOGUE.typeLine();
             }
         });
-    }
+    },
+    shake: (event) => {
+        window.GAME_ACTIONS?.shake(
+            event.intensity ?? 10,
+            event.duration ?? 0.4,
+            event.speed ?? 45
+        );
+    },
 }

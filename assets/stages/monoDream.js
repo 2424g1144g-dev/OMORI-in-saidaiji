@@ -171,6 +171,7 @@ const state = {
     heldDirections: [],
     scriptedMove: null,
     cameraPan: null,
+    screenShake: null,
 };
 
 // ==========================================
@@ -243,6 +244,17 @@ window.GAME_ACTIONS = {
         if (index !== -1) {
             MAP_OBJECTS.splice(index, 1);
         }
+    },
+
+    // intensity: 揺れ幅(px) / duration: 秒数 / speed: 揺れの速さ
+    shake(intensity = 10, duration = 0.4, speed = 45) {
+        state.screenShake = {
+            intensity,
+            duration,
+            elapsed: 0,
+            speed,
+            offsetY: 0,
+        };
     }
 };
 
@@ -493,6 +505,19 @@ function update(dt) {
         state.camera.x = Math.round(p.pixelX + TILE_SIZE / 2 - window.innerWidth / 2);
         state.camera.y = Math.round(p.pixelY + TILE_SIZE / 2 - window.innerHeight / 2);
     }
+
+    if (state.screenShake) {
+        const s = state.screenShake;
+        s.elapsed += dt;
+
+        if (s.elapsed >= s.duration) {
+            state.screenShake = null;
+        } else {
+            // 残り時間の割合でだんだん弱くする（1.0 → 0.0）
+            const damp = 1 - s.elapsed / s.duration;
+            s.offsetY = Math.round(Math.sin(s.elapsed * s.speed) * s.intensity * damp);
+        }
+    }
 }
 
 // 塗りつぶし処理を追加（隙間防止の0.6px重ね描き）
@@ -622,8 +647,9 @@ function drawMapObjects(camX, camY) {
 function render() {
     const viewW = window.innerWidth;
     const viewH = window.innerHeight;
+    const shakeY = state.screenShake ? state.screenShake.offsetY : 0;
     const camX = state.camera.x;
-    const camY = state.camera.y;
+    const camY = state.camera.y + shakeY;
 
     // 背景クリア（白）
     ctx.fillStyle = "#ffffff";
