@@ -45,6 +45,6 @@ function stateUpdate() {
     tMp.textContent = CHARACTERS.tsukagoe.mp;
     tMaxMp.textContent = CHARACTERS.tsukagoe.maxMp;
     const tLevel = document.getElementById("tsukagoe-level");
-    tLevel.textContent = CHAARACTERS.tsukagoe.level;
+    tLevel.textContent = CHARACTERS.tsukagoe.level;
 }
 stateUpdate();
