@@ -591,7 +591,10 @@ body {
     z-index: 4500;
 }
 
-.whoSelectMenu.is-selected {
+.whoSelectMenu {
+    opacity: 1;
+}
+.whoSelectMenu.hidden {
     opacity: 0;
 }
 .whoSelect {
