@@ -678,6 +678,19 @@ function drawMapObjects(camX, camY) {
         }
     }
 }
+function drawEventImages(camX, camY) {
+    for (const item of state.eventImages) {
+        if (!item.img.complete || item.img.naturalWidth === 0) continue;
+
+        const sx = item.gridX * TILE_SIZE - camX + (TILE_SIZE - item.width) / 2 + item.offsetX;
+        const sy = item.gridY * TILE_SIZE - camY + (TILE_SIZE - item.height) / 2 + item.offsetY;
+
+        ctx.save();
+        ctx.imageSmoothingEnabled = false;
+        ctx.drawImage(item.img, Math.round(sx), Math.round(sy), item.width, item.height);
+        ctx.restore();
+    }
+}
 
 function render() {
     const viewW = window.innerWidth;
