@@ -101,7 +101,7 @@ updateSelection(0); //初期表示
 
 
 //メニュー
-let menuIndex = 0;
+/*let menuIndex = 0;
 const menuEl = document.getElementById("omori-menu");
 const menuItems = Array.from(document.querySelectorAll(".menu-item"));
 const statusEl = document.querySelector(".status-container")
@@ -152,7 +152,7 @@ window.addEventListener("keydown", (e) => {
     }
 });
 
-/*let menuSelectIndex = 0;
+let menuSelectIndex = 0;
 const menuSelectEl = document.querySelector(".whoSelectMenu");
 const menuSelectItems = document.querySelectorAll(".whoSelect");
 function updateMenuSelectCursor() {
