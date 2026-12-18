@@ -41,8 +41,8 @@ window.DIALOGUE_EVENTS = {
     },
     shake: (event) => {
         window.GAME_ACTIONS?.shake(
-            event.intensity ?? 10,
-            event.duration ?? 0.4,
+            event.intensity ?? 30,
+            event.duration ?? 1.0,
             event.speed ?? 45
         );
     },
