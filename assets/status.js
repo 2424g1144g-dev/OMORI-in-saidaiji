@@ -28,7 +28,7 @@ window.CHARACTERS = {
 
 // パーティ全体の共有データ（所持金・持ち物・現在のパーティメンバー順）
 window.PARTY = {
-    members: ["tsukagoshi"], // 先頭が操作キャラ
+    members: ["tsukagoe"], // 先頭が操作キャラ
     money: 0,                 // 所持金（夢の世界の通貨）
     weapons: [],              // 持っている武器一覧
     charms: [],               // 持っているアクセサリー一覧
