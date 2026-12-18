@@ -47,5 +47,5 @@ DIALOGUE_LINES.glass_rod = [
     { name: "塚越", img: "mitsuhiro/mitsuhiro_calm", lines: [{segments: [{text: "なんでこんなところに化学室のガラス棒があるんや？"}]}]},
     { name: "塚越", img: "mitsuhiro/mitsuhiro_calm", lines: [{segments: [{text: "そもそもここはいったい...なんやんや...？"}]}]},
     { name: " ", img: "none", lines: [{segments: [{text: " "}], event: [{type: "diaToggle"},{type: "shake", intensity: 40, duration: 30, speed: 90},{type: "flag", id: "wait"}], autoNext: true, dialogueAutoNext: true, wait: 2000}]},
-    { name: "塚越", img: "mitsuhiro/mitsuhiro_surprised", lines: [{segments: [{text: "うわぁぁぁぁ！？いったい何が起こっとるんや！？！？"}]}]},
+    { name: "塚越", img: "mitsuhiro/mitsuhiro_surprised", lines: [{segments: [{text: "うわぁぁぁぁ！？いったい何が起こっとるんや！？！？"}], event: [{type: "dialogToggle"},{type: "flag", id: "dialog"}]}]}
 ]
