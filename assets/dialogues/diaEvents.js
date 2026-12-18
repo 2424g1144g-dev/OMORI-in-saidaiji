@@ -39,6 +39,11 @@ window.DIALOGUE_EVENTS = {
             }
         });
     },
+
+    removeObj: (event) => {
+        window.GAME_ACTIONS?.removeObject(event.id);
+    },
+    
     shake: (event) => {
         window.GAME_ACTIONS?.shake(
             event.intensity ?? 30,

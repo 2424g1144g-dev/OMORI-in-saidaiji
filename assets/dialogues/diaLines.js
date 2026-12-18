@@ -43,7 +43,7 @@ DIALOGUE_LINES.letter02 = [
 
 DIALOGUE_LINES.glass_rod = [
     { name: "  ", img: "none", lines: [{segments: [{text: "ガラス棒", class: "yellow"},{text: "を手に入れた！"}], event: [{type: "diaToggle"},{type: "flag", id: "dialog"}]}]},
-    { name: "塚越", img: "none", lines: [{segments: [{text: "塚越はガラス棒を装備した。"}]}]},
+    { name: "塚越", img: "none", lines: [{segments: [{text: "塚越はガラス棒を装備した。"}], event: [{type: "removeObj", id: "weapon_glass_rod"}]}]},
     { name: "塚越", img: "mitsuhiro/mitsuhiro_calm", lines: [{segments: [{text: "なんでこんなところに化学室のガラス棒があるんや？"}]}]},
     { name: "塚越", img: "mitsuhiro/mitsuhiro_calm", lines: [{segments: [{text: "そもそもここはいったい...なんやんや...？"}]}]},
     { name: " ", img: "none", lines: [{segments: [{text: " "}], event: [{type: "diaToggle"},{type: "shake", intensity: 40, duration: 100, speed: 90},{type: "flag", id: "wait"}], autoNext: true, dialogueAutoNext: true, wait: 2000}]},
