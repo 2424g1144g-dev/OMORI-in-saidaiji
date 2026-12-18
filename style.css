@@ -593,6 +593,26 @@ body {
 
 .whoSelect {
     position: absolute;
-    
+    width: 155px;
+    height: 51px;
+    left: 230px;
+    top: 325px;
+    background: black;
+    border: 2px solid white;
+    box-shadow: 
+    0 0 0 3px #fff,
+    0 0 0 5px #000;
+    z-index: 5000;
+    font-size: 28px;
+    color: white;
+    align-content: center;
+}
+.whoSelect-img {
+    position: absolute;
+    width: 42px;
+    opacity: 1;
+    pointer-events: none;
+    animation: pointer-move 0.5s ease-out alternate-reverse infinite;
+    rotate: 90deg;
 }
 
