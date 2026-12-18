@@ -194,6 +194,7 @@ let pendingMenu = null;  // 誰を選んだ後に開く画面 ("equip" | "skill"
 
 const menuEl = document.getElementById("omori-menu");
 const menuItems = Array.from(document.querySelectorAll(".menu-item"));
+const statusEl = document.querySelector(".status-container")
 const whoSelectMenuEl = document.querySelector(".whoSelectMenu");
 const whoSelectPointerEl = document.querySelector(".whoSelect-img");
 
