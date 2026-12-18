@@ -142,8 +142,177 @@ window.addEventListener("keydown", (e) => {
         } else if (e.key === "Enter" || e.key === "z" || e.key === "Z") {
             e.preventDefault();
             // 選択中のメニューを決定したときの処理（例: オプションなら設定画面を開く）
+            if (menuIndex === 1) {
+                flag = "menuSelect";
+            }
             if (menuIndex === 4) {
                 console.log("オプションを開く");
+            }
+        }
+    }
+});
+
+/*let menuSelectIndex = 0;
+const menuSelectEl = document.querySelector(".whoSelectMenu");
+const menuSelectItems = document.querySelectorAll(".whoSelect");
+function updateMenuSelectCursor() {
+    menuSelectItems.forEach((item, i) => {
+        item.classList.toggle("is-selected", i === menuSelectIndex);
+    });
+}
+window.addEventListener("keydown", (e) => {
+    if (flag !== "menuSelect") return;
+    if (e.key === "Enter" || e.key === "z") {
+        if (e.key === "x" || e.key === "X" || e.key === "Escape") {
+
+        } else if (e.key === "ArrowRight" || e.key === "d" || e.key === "D") {
+            e.preventDefault();
+            menuIndex = (menuIndex + 1) % menuItems.length;
+            updateMenuCursor();
+        } else if (e.key === "ArrowLeft" || e.key === "a" || e.key === "A") {
+            e.preventDefault();
+            menuIndex = (menuIndex - 1 + menuItems.length) % menuItems.length;
+            updateMenuCursor();
+        } else if (e.key === "Enter" || e.key === "z" || e.key === "Z") {
+            e.preventDefault();
+            // 選択中のメニューを決定したときの処理（例: オプションなら設定画面を開く）
+            if (menuIndex === 1) {
+                flag = "menuSelect";
+            }
+            if (menuIndex === 4) {
+                console.log("オプションを開く");
+            }
+        }
+    }
+})*/
+
+
+
+let menuIndex = 0;       // 上のメニューバーの番号 (0〜4)
+let whoSelectIndex = 0;  // 誰を選ぶ？の番号 (0 〜 PARTY.members.length - 1)
+let pendingMenu = null;  // 誰を選んだ後に開く画面 ("equip" | "skill" など)
+
+const menuEl = document.getElementById("omori-menu");
+const menuItems = Array.from(document.querySelectorAll(".menu-item"));
+const whoSelectMenuEl = document.querySelector(".whoSelectMenu");
+const whoSelectPointerEl = document.querySelector(".whoSelect-img");
+
+// 上部メニューバーのカーソル更新
+function updateMenuCursor() {
+    menuItems.forEach((item, i) => {
+        item.classList.toggle("is-selected", i === menuIndex);
+    });
+}
+
+// パーティメンバーのカード要素一覧を取得（HTML側のクラス名に合わせて .status-card を変更OK）
+function getMemberCards() {
+    return Array.from(document.querySelectorAll(".status-container"));
+}
+
+// 「誰を選ぶ？」を開く
+function openWhoSelect(nextScreen) {
+    pendingMenu = nextScreen;
+    whoSelectIndex = 0;
+    flag = "whoSelect";
+
+    if (whoSelectMenuEl) whoSelectMenuEl.classList.remove("hidden");
+    updateWhoSelectCursor();
+}
+
+// 「誰を選ぶ？」を閉じて上部メニューに戻る
+function closeWhoSelect() {
+    pendingMenu = null;
+    if (whoSelectMenuEl) whoSelectMenuEl.classList.add("hidden");
+    getMemberCards().forEach(card => card.classList.remove("is-selected"));
+    flag = "menu";
+}
+
+// 「誰を選ぶ？」のカーソル位置を更新（PARTY.members の人数に自動対応）
+function updateWhoSelectCursor() {
+    const memberCount = PARTY.members.length;
+    if (memberCount === 0) return;
+
+    whoSelectIndex = Math.max(0, Math.min(whoSelectIndex, memberCount - 1));
+
+    const cards = getMemberCards();
+    cards.forEach((card, i) => {
+        card.classList.toggle("is-selected", i === whoSelectIndex);
+    });
+
+    const targetCard = cards[whoSelectIndex];
+    if (whoSelectPointerEl && targetCard) {
+        const rect = targetCard.getBoundingClientRect();
+        whoSelectPointerEl.style.left = `${rect.left - 40}px`;
+        whoSelectPointerEl.style.top = `${rect.top + rect.height / 2 - 20}px`;
+    }
+}
+
+// キー入力処理（メニュー開閉・上部メニュー・誰を選ぶ？）
+window.addEventListener("keydown", (e) => {
+    if (flag === "searching" && (e.key === "x" || e.key === "X" || e.key === "Escape")) {
+        e.preventDefault();
+        flag = "menu";
+        state.heldDirections = [];
+        menuEl.style.display = "block";
+        statusEl.classList.remove("hidden");
+        canvas.classList.add("menu");
+        updateMenuCursor();
+        return;
+    }
+
+    if (flag === "menu") {
+        if (e.key === "x" || e.key === "X" || e.key === "Escape") {
+            e.preventDefault();
+            menuEl.style.display = "none";
+            statusEl.classList.add("hidden");
+            canvas.classList.remove("menu");
+            flag = "searching";
+        } else if (e.key === "ArrowRight" || e.key === "d" || e.key === "D") {
+            e.preventDefault();
+            menuIndex = (menuIndex + 1) % menuItems.length;
+            updateMenuCursor();
+        } else if (e.key === "ArrowLeft" || e.key === "a" || e.key === "A") {
+            e.preventDefault();
+            menuIndex = (menuIndex - 1 + menuItems.length) % menuItems.length;
+            updateMenuCursor();
+        } else if (e.key === "Enter" || e.key === "z" || e.key === "Z") {
+            e.preventDefault();
+            if (menuIndex === 1) {
+                openWhoSelect("equip");
+            } else if (menuIndex === 3) {
+                openWhoSelect("skill");
+            } else if (menuIndex === 4) {
+                console.log("オプションを開く");
+            }
+        }
+    } else if (flag === "whoSelect") {
+        const count = PARTY.members.length;
+        if (count === 0) return;
+
+        if (e.key === "x" || e.key === "X" || e.key === "Escape") {
+            e.preventDefault();
+            closeWhoSelect();
+        } else if (e.key === "ArrowRight" || e.key === "d" || e.key === "D") {
+            e.preventDefault();
+            whoSelectIndex = (whoSelectIndex + 1) % count;
+            updateWhoSelectCursor();
+        } else if (e.key === "ArrowLeft" || e.key === "a" || e.key === "A") {
+            e.preventDefault();
+            whoSelectIndex = (whoSelectIndex - 1 + count) % count;
+            updateWhoSelectCursor();
+        } else if (e.key === "Enter" || e.key === "z" || e.key === "Z") {
+            e.preventDefault();
+            const selectedCharId = PARTY.members[whoSelectIndex];
+            if (whoSelectMenuEl) whoSelectMenuEl.classList.add("hidden");
+
+            if (pendingMenu === "equip") {
+                flag = "equip";
+                console.log("装備画面を開く:", selectedCharId);
+                // openEquipMenu(selectedCharId);
+            } else if (pendingMenu === "skill") {
+                flag = "skill";
+                console.log("スキル画面を開く:", selectedCharId);
+                // openSkillMenu(selectedCharId);
             }
         }
     }

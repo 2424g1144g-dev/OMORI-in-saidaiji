@@ -591,6 +591,9 @@ body {
     z-index: 4500;
 }
 
+.whoSelectMenu.is-selected {
+    opacity: 1;
+}
 .whoSelect {
     position: absolute;
     width: 155px;
@@ -609,11 +612,15 @@ body {
 }
 .whoSelect-img {
     position: absolute;
+    left: 285px;
+    top: 385px;;
     width: 42px;
     opacity: 1;
     pointer-events: none;
     animation: pointer-move 0.5s ease-out alternate-reverse infinite;
     rotate: 90deg;
-    z-index: 5100; 
+    scale: 1.2;
+    z-index: 6000;
 }
+
 
