@@ -614,5 +614,6 @@ body {
     pointer-events: none;
     animation: pointer-move 0.5s ease-out alternate-reverse infinite;
     rotate: 90deg;
+    z-index: 5100;
 }
 
