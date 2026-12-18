@@ -47,5 +47,7 @@ DIALOGUE_LINES.glass_rod = [
     { name: "塚越", img: "mitsuhiro/mitsuhiro_calm", lines: [{segments: [{text: "なんでこんなところに化学室のガラス棒があるんや？"}]}]},
     { name: "塚越", img: "mitsuhiro/mitsuhiro_calm", lines: [{segments: [{text: "そもそもここはいったい...なんやんや...？"}]}]},
     { name: " ", img: "none", lines: [{segments: [{text: " "}], event: [{type: "diaToggle"},{type: "shake", intensity: 40, duration: 100, speed: 90},{type: "flag", id: "wait"}], autoNext: true, dialogueAutoNext: true, wait: 2000}]},
-    { name: "塚越", img: "mitsuhiro/mitsuhiro_surprised", lines: [{segments: [{text: "うわぁぁぁぁ！？いったい何が起こっとるんや！？！？"}], event: [{type: "diaToggle"},{type: "flag", id: "dialog"}]}]}
+    { name: "塚越", img: "mitsuhiro/mitsuhiro_surprised", lines: [{segments: [{text: "うわぁぁぁぁ！？いったい何が起こっとるんや！？！？"}], event: [{type: "diaToggle"},{type: "flag", id: "dialog"}]}]},
+    { name: "塚越", img: "none", lines: [{segments: [{text: " "}], event: [{type: "diaToggle"},{type: "flag", id: "wait"},{type: "face", dir: "left"},{type: "camera", gridX: 13, gridY: 5, duration: 2.0, nextOnEnd: false}], autoNext: true, dialogueAutoNext: true, wait: 2000;}]},
+    { name: " ", img: "none", lines: [{segments: [{text: " "}], event: [{type: "showImage", id: "shark", src: "assets/images/stages/monoDream/shark.png", gridX: 13, gridY: 5, width: 40, height: 40, offsetY: 0}]}]}
 ]

@@ -150,6 +150,7 @@ const SPRITE_COLS = 4;
     }
 };
 
+const imageCache = {};
 const state = {
     isRunning: false,
     animationId: null,
@@ -172,6 +173,7 @@ const state = {
     scriptedMove: null,
     cameraPan: null,
     screenShake: null,
+    eventImages: [],
 };
 
 // ==========================================
@@ -244,6 +246,39 @@ window.GAME_ACTIONS = {
         if (index !== -1) {
             MAP_OBJECTS.splice(index, 1);
         }
+    },
+
+    // 指定のマス座標に画像を表示する
+    // options: { width, height, offsetX, offsetY }（省略すると TILE_SIZE の大きさで中央に表示）
+    showImage(id, src, gridX, gridY, options = {}) {
+        if (!imageCache[src]) {
+            const img = new Image();
+            img.src = src;
+            imageCache[src] = img;
+        }
+
+        // 同じIDが既にあれば削除して上書きする
+        state.eventImages = state.eventImages.filter(item => item.id !== id);
+
+        state.eventImages.push({
+            id,
+            img: imageCache[src],
+            gridX,
+            gridY,
+            width: options.width ?? TILE_SIZE,
+            height: options.height ?? TILE_SIZE,
+            offsetX: options.offsetX ?? 0, // マス中心からの微調整(px)
+            offsetY: options.offsetY ?? 0,
+        });
+    },
+
+    // 表示した画像をID指定で消す（idを省略すると全部消す）
+    removeImage(id) {
+        if (!id) {
+            state.eventImages = [];
+            return;
+        }
+        state.eventImages = state.eventImages.filter(item => item.id !== id);
     },
 
     // intensity: 揺れ幅(px) / duration: 秒数 / speed: 揺れの速さ
@@ -673,6 +708,7 @@ function render() {
     }
     drawMapObjects(camX, camY); // ★ 床の上・プレイヤーの前に描画
     drawPlayer(camX, camY);
+    drawEventImages(camX, camY);
 }
 
 // 入力ハンドリング
