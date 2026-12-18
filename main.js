@@ -243,8 +243,8 @@ function updateWhoSelectCursor() {
     const targetCard = cards[whoSelectIndex];
     if (whoSelectPointerEl && targetCard) {
         const rect = targetCard.getBoundingClientRect();
-        whoSelectPointerEl.style.left = `${rect.left - 40}px`;
-        whoSelectPointerEl.style.top = `${rect.top + rect.height / 2 - 20}px`;
+        //whoSelectPointerEl.style.left = `${rect.left - 40}px`;
+        //whoSelectPointerEl.style.top = `${rect.top + rect.height / 2 - 20}px`;
     }
 }
 
