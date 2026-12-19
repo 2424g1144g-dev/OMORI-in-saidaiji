@@ -662,5 +662,11 @@ body {
     align-content: center;
 }
 .weapon-contain {
-    display: inline-block;
+    display: flex;
+}
+.pointer-icon-menu {
+    width: 42px;
+    opacity: 1;
+    pointer-events: none;
+    animation: pointer-move 0.5s ease-out alternate-reverse infinite;
 }
