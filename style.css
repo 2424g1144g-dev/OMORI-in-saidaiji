@@ -664,7 +664,7 @@ body {
 .weapon-contain {
     display: flex;
 }
-.pointer-icon-menu {
+.pointer-icon-equip {
     width: 42px;
     opacity: 1;
     pointer-events: none;
