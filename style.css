@@ -639,6 +639,7 @@ body {
 .equip-container {
     position: absolute;
     display: flex;
+    gap: 14px;
     flex-direction: column;
     left: 13.75vw;
     bottom: -27.5vh;
