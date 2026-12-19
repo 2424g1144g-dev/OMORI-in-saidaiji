@@ -663,10 +663,24 @@ body {
 }
 .weapon-contain {
     display: flex;
+    align-items: center;
 }
 .pointer-icon-equip {
-    width: 42px;
+    position: relative;
+    left: 10px;
+    width: 50px;
     opacity: 1;
+    padding-right: 10px;
     pointer-events: none;
     animation: pointer-move 0.5s ease-out alternate-reverse infinite;
+}
+.weapon-contain {
+    color: white;
+    font-size: 24px;
+    border: 3px solid white;
+    border-left: none;
+    border-right: none;
+    border-top: none;
+    padding-bottom: 11px;
+    text-align: center;
 }
