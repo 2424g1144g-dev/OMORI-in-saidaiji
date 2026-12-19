@@ -456,14 +456,14 @@ body {
 }
 
 .status-container {
-    bottom: 0;
+    position: absolute;
+    bottom: 215px;
     transition: bottom 0.5s ease-in;
 }
 .status-container.hidden {
     opacity: 0
 }
 .status-container.equip {
-    position: absolute;
     bottom: 215px;
 }
 
