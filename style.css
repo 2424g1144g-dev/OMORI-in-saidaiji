@@ -456,6 +456,7 @@ body {
 }
 
 .status-container {
+    bottom: 0;
     transition: bottom 0.5s ease-in;
 }
 .status-container.hidden {
