@@ -636,3 +636,16 @@ body {
 }
 
 
+.equip-container {
+    position: absolute;
+    left: 13.75vw;
+    bottom: -27.5vh;
+    width: 17.45vw;
+    height: 26.5vh;
+    background: black;
+    border: 2px solid white;
+    box-shadow: 
+    0 0 0 3px #fff,
+    0 0 0 5px #000;
+    z-index: 5000;
+}
